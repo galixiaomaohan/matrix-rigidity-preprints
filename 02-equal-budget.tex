@@ -1,0 +1,1893 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.05in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true,
+  pdfauthor={Hanchao Zhou and Jialei Li},
+  pdftitle={From border rigidity to ordinary rigidity at a prescribed edit budget}]{hyperref}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}{\mathfrak n}
+\newcommand{\br}{\underline R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cD}{\mathcal D}
+\setlength{\parskip}{2pt plus 1pt}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\title{\Large\bfseries From border rigidity to ordinary rigidity\\[3pt]
+at a prescribed edit budget}
+\author{Hanchao Zhou\\[2pt]
+  \href{mailto:zhouhanchao6@gmail.com}{\small\texttt{zhouhanchao6@gmail.com}}
+  \and Jialei Li\\[2pt]
+  \href{mailto:gayly1421@gmail.com}{\small\texttt{gayly1421@gmail.com}}}
+\date{\normalsize 28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a matrix over a field $k$, the border rigidity at rank $r$
+is the least edit budget that permits rank at most $r$ in the
+Zariski closure over $\bar k$. We use that budget to make actual
+edits over $k$, allowing the positions of the edits to change,
+and ask how much rank is needed in the worst case. If $N$ is the
+shorter matrix dimension, the answer for $r=2$ is
+$\Theta(\sqrt N)$ over every infinite field, with absolute
+constants. Over infinite fields the answers for $r=1$ and $r=2$
+remain comparable uniformly over all larger budgets.
+
+Over any
+field and for $2\le r\le N$, the rank needed is at most
+$C N^{1-1/r}$. The rank-two proof samples rows and columns,
+eliminates columns on integral positions, and treats equal
+valuation weights separately. Over an infinite field this gives
+a fit of rank $O_b(T)$ to the prescribed residues of a valued
+rank-two matrix, with errors in at most an $O(1/T)$ fraction of
+the entire rectangle. The fit allows an additive residue term
+with $b$ known row features.
+
+For a fixed finite input alphabet
+containing zero and one, the worst rank is of order $\log N$ at
+each fixed $r$, with simple graphs giving the lower bound. An
+exact identity shifting both rigidity profiles gives examples
+that attain the rank-two order and whose first two border
+budgets differ by $\Omega(N^{3/2})$.
+\end{abstract}
+
+\section{Introduction}
+
+Fix a budget of $s$ entry changes. Suppose $X$ lies in the
+Zariski closure of the matrices that can be brought to rank at
+most $r$ within this budget. If we spend the same budget on
+$X$ itself, choosing the positions freely, what rank can we attain?
+Let $k$ be any field, $K$ its algebraic closure, and
+$X\in k^{m\times n}$ with $m,n\ge1$. Write $N=\min(m,n)$.
+For nonnegative integers $r,s$ put
+\[
+ R_X^k(r)=\min_{\rk A\le r,\ A\in k^{m\times n}}|\supp(X-A)|,\qquad
+ \br_X(r)=\min\{s:X\in\overline{\cD_r+\Sigma_s}\}.
+\]
+Here $\cD_r$ consists of matrices of rank at most $r$ over $K$,
+$\Sigma_s$ consists of matrices with at most $s$ nonzero entries
+over $K$, and the bar is Zariski closure over $K$. Thus
+$\br_X(r)\le R_X^k(r)$.
+For $1\le r\le N$ and $\eps\ge0$ define
+\begin{equation}\label{eq:gr}
+ G_{k,r}(m,n;\eps)=\max_{X\in k^{m\times n}}
+  \min\{a:R_X^k(a)\le(1+\eps)\br_X(r)\}.
+\end{equation}
+We abbreviate $G_{k,1}$ by $G_k$ and use the superscript
+$\mathcal A$ on $G_{k,r}$ to restrict the maximum to inputs with
+entries in $\mathcal A\subseteq k$. The approximating matrix can use any value in $k$. For each
+input we round the budget down to a whole number of entries and
+allow edits at arbitrary positions.
+All logarithms are natural unless marked otherwise.
+
+\begin{theorem}[Moving edits at higher rank]\label{thm:higher}
+There are absolute constants $c,C>0$ with the following properties.
+\begin{enumerate}
+\item For a finite alphabet $\mathcal A\subseteq k$ of size $h$
+containing $0,1$, for $1\le r\le N$ and $0\le\eps\le1$,
+\begin{equation}\label{eq:alphabet}
+ c r\log(eN/r)\le G^{\mathcal A}_{k,r}(m,n;\eps)
+ \le \min\{N,(Ch^2)^r\log(eN/r)\}.
+\end{equation}
+For the full field $\mathcal A=k=\F_q$ the upper bound improves to
+$\min\{N,(Cq)^r\log(eN/r)\}$. In particular, for fixed $r$ and a fixed finite field the
+equal-budget answer has order $\log(eN)$. For fixed $r$ the same
+order holds for adjacency matrices of simple graphs over any field
+as $N\to\infty$. There is no symmetry requirement on the output.
+\item For unrestricted inputs over any field, with $0<\eps\le1$,
+\[
+ c r\log(eN/r)\le G_{k,r}(m,n;\eps)
+ \le \min\{N,(C/\eps)^r\log(eN/r)\}.
+\]
+For $\eps=0$ the field-independent upper bound is
+\begin{equation}\label{eq:power}
+ G_{k,r}(m,n;0)\le \min\{N,C r N^{r/(r+1)}\}.
+\end{equation}
+\item For every infinite field $k$ and $N\ge2$,
+\begin{equation}\label{eq:two}
+ c\sqrt N\le G_{k,2}(m,n;0)\le C\sqrt N.
+\end{equation}
+Both bounds hold with absolute constants. In fact, uniformly
+over all infinite fields and all $\eps\ge0$,
+\[
+ G_{k,2}(m,n;\eps)\asymp G_k(m,n;\eps)
+ \qquad\text{(Theorem~\ref{thm:extra}).}
+\]
+\end{enumerate}
+\end{theorem}
+
+A further reduction to the two-dimensional case gives, for every
+field and $2\le r\le N$,
+\[
+ G_{k,r}(m,n;0)\le C N^{1-1/r}
+ \qquad\text{(Theorem~\ref{thm:reduced}).}
+\]
+The constant is absolute. The bound is $O(N^{2/3})$ at $r=3$
+and is sublinear for $r=o(\log N)$. An exact shift of both rigidity
+profiles (Theorem~\ref{thm:shift}) gives rank-two examples with a
+gap of $\Omega(N^{3/2})$ between the first two border budgets
+(Corollary~\ref{cor:strictgap}). Proposition~\ref{prop:largeall}
+determines the order for $\eps\ge1$ with constants depending on
+$r$, and with absolute constants when $\eps\ge4r^2$.
+
+For fixed $h$ and $r=o(\log N)$, the alphabet upper bound in
+\eqref{eq:alphabet} is subpolynomial in $N$. When $r$ is at
+least a fixed positive fraction of $N$, the lower bound and
+the trivial upper bound give order $\Theta(N)$. At $r=N$ a
+zero-padded identity attains the exact value $N$. The two bounds in \eqref{eq:alphabet} have different dependence
+on $r$.
+
+\paragraph{Proof methods.}
+For a rank-one product the pole sets are nested after ordering
+the rows. At rank two they may be incomparable, as in
+$\operatorname{diag}(z^{-1},z^{-1})$. Integral entries of a
+factorization over an extension can also have residues outside
+$k$. We locate both kinds of exceptional entry in a common
+set of columns for each group of rows. By sampling columns and
+counting the minors selected from the samples, we fit most of the
+prescribed entries at low rank. Agreements on editable positions
+then compensate for the missed prescribed entries. At rank two
+we also sample rows. Column elimination handles the strict
+weight comparisons, and consecutive blocks handle equal
+weights. The resulting square-root bound is independent of the
+depth of the valuation tree.
+
+\subsection{The benchmark at rank one}
+
+\begin{theorem}[Equal budgets]\label{thm:basic}
+At $\eps=0$ one has
+\[
+ G_k(m,n;0)=
+ \begin{cases}
+ \Theta_k(\log(eN)) & \text{for each fixed finite field},\\
+ \Theta(\sqrt N) & \text{for every infinite field}.
+ \end{cases}
+\]
+For every fixed $\eps>0$ one has
+$G_k(m,n;\eps)=\Theta_\eps(\log(eN))$ uniformly over fields.
+\end{theorem}
+
+\subsection{Rank one with varying field size and budget}
+
+We write $\asymp$ for comparison up to positive absolute constants.
+
+For $0\le\eps\le1$ use $1/0=+\infty$. For $k=\F_q$ put
+\begin{equation}\label{eq:parameters}
+ B=\log(eq),\quad Q=\min(q,1/\eps),\quad d=\log(eq/Q),\quad
+ T=q^2 B,\qquad U=Q^2 B/d.
+\end{equation}
+Thus $1\le U\le T$. Define, for $1\le x\le T$,
+\begin{equation}\label{eq:R}
+ f(x)=\sqrt{\frac{x}{B}\log\frac{eT}{x}} .
+\end{equation}
+For infinite $k$ put $Q=1/\eps$, $U=Q^2$, and $f(x)=\sqrt x$
+on $1\le x\le U$. If $Q=\infty$ only the first case below occurs.
+
+\begin{theorem}[Uniform conversion]\label{thm:main}
+For every field $k$, every $m,n\ge1$ and $0\le\eps\le1$,
+\begin{equation}\label{eq:uniform}
+ G_k(m,n;\eps)\ \asymp\
+ \begin{cases}
+   f(N), & N\le U,\\
+   Q\log(eN/U), & N>U .
+ \end{cases}
+\end{equation}
+For every $\eps\ge1$ and every field,
+\begin{equation}\label{eq:large}
+ G_k(m,n;\eps)\asymp 1+\frac{\log N}{\log(1+\eps)} .
+\end{equation}
+\end{theorem}
+
+For finite fields $f$ is nondecreasing and $f(x)\le q$.
+At $x=U$ one has $\log(eT/U)=2d-1+\log d\in[d,3d]$,
+so $Q\le f(U)\le\sqrt3 Q$. Also $1\le f(x)\le 2\sqrt x$
+for $1\le x\le T$, since $B\le\log(eT)\le4B$.
+These bounds make the two estimates compatible at the cutoff.
+For fixed $0<\eps\le1$ the quantities $Q,U$ are bounded in terms
+of $\eps$ alone, since $B/d=1+(\log Q)/d$. Thus
+Theorem~\ref{thm:basic} follows. At equal budgets $U=T$ for finite
+fields. For example $q\asymp\sqrt N$ gives order
+$\sqrt{N\log\log N/\log N}$ as $N\to\infty$.
+
+\subsection{Context and scope}
+
+Valiant introduced matrix rigidity in circuit complexity \cite{Val},
+and Kumar et al.\ used elimination theory to study rigidity
+loci \cite{KLPS}. The closure interpretation and the equations at
+rank one appear in Gesmundo, Hauenstein, Ikenmeyer and
+Landsberg \cite[Sections 1.3 and 3.2]{GHIL}. Tanner, Thompson
+and Vary give examples in which the sum of the low-rank and
+sparse models is nonclosed and discuss the resulting ill-posed
+approximation problems \cite{TTV}. Alman and Liang obtain ordinary
+rigidity bounds for explicit matrices at low target ranks \cite{AL}.
+In Hamming low-rank approximation, the rank is fixed and edit
+costs are compared with an ordinary optimum \cite{PTAS}.
+Equation~\eqref{eq:gr} fixes an edit budget from the border optimum
+and takes the worst case over inputs, including special values in
+the closure. The actual edits may use a different support from
+the one used to take the limit.
+
+Shitov compares the minimum rank of a partial matrix with the
+ranks of its triangular relaxations, using fixed prescribed data
+for each partial matrix \cite{Shitov}. Hadwin, Harrison and Ward
+characterize rank-one completions and partial limits by graph
+conditions \cite[Theorems 5 and 8]{HHW}. We include the graph
+argument to show how it works in arbitrary characteristic and
+how the factors can be chosen over $k$. Rank-one completion also
+has a toric formulation \cite[Section 2]{KKKR}. For generic
+completion, Bernstein, Blekherman and Sinn study typical and
+generic ranks \cite{BBS}, and Brakensiek et al.\ relate
+completion patterns to rigidity matroids \cite{BDGGL}.
+
+Sections~\ref{sec:poles}--\ref{sec:low} prove the rank-one estimates
+in Theorem~\ref{thm:main}. For fixed edit positions both ranks
+are taken over $K$ in Sections~\ref{sec:fixed} and~\ref{sec:rect}.
+Sections~\ref{sec:general} and~\ref{sec:tree} prove the equal-budget
+claims of Theorem~\ref{thm:higher}. Section~\ref{sec:reduce}
+gives the stronger uniform bound and completes the estimates
+for larger budgets. With moving edit positions the proofs start
+directly from a border witness over an extension, so an ordinary
+completion over $k$ at the starting rank is unnecessary.
+
+\begin{corollary}[Symmetry and alphabet size]\label{cor:graph}
+For square inputs of order $N\ge4$ and $0\le\eps\le1$ the order
+in \eqref{eq:uniform} is unchanged when the maximum is restricted
+to symmetric matrices with zero diagonal. The approximants and edit
+positions are still arbitrary. For adjacency matrices of simple
+undirected graphs the order is $\log(eN)$ uniformly over all fields
+and $0\le\eps\le1$. More generally the same logarithmic order holds
+for symmetric zero-diagonal inputs from a fixed finite alphabet in
+$k$ containing $0,1$, with constants depending only on its size.
+\end{corollary}
+
+We prove the corollary at the end of Section~\ref{sec:low}.
+It implies that the $\sqrt N$ lower bound over infinite fields
+requires a growing number of input values. Table~\ref{tab:regimes}
+gives examples of the unrestricted estimate. Its cutoff can
+occur even when the field size is a fixed power of $N$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Field & Extra fraction $\eps$ & Order of $G_k$\\
+\midrule
+Fixed finite & $0$ & $\log N$\\
+$q\asymp N^\alpha$, $0<\alpha<1/2$ & $0$ & $N^\alpha\log N$\\
+$q\asymp\sqrt{N/\log N}$ & $0$ & $\sqrt{N/\log N}$\\
+$q\asymp\sqrt N$ & $0$ & $\sqrt{N\log\log N/\log N}$\\
+$q\asymp N^\alpha$, $\alpha>1/2$ & $0$ & $\sqrt N$\\
+Infinite & $N^{-\beta}$, $0<\beta<1/2$ & $N^\beta\log N$\\
+Infinite & $0\le\eps\le N^{-1/2}$ & $\sqrt N$\\
+\bottomrule
+\end{tabular}
+\caption{Consequences of Theorem~\ref{thm:main} as $N\to\infty$.
+The exponents $\alpha$ and $\beta$ in the table are fixed.}
+\label{tab:regimes}
+\end{table}
+
+\section{Rank-one limits and nested sets}\label{sec:poles}
+
+Since Zariski closure commutes with finite unions, some fixed
+set $S$ of $s=\br_X(1)$ editable positions witnesses the border
+budget.
+
+\begin{lemma}[Ordered labels]\label{lem:poles}
+On the prescribed positions $(i,j)\notin S$, membership in the
+closure for rank at most one is equivalent to the existence of
+integers $a_i,b_j$ and nonzero $u_i,v_j\in k$ such that
+\[
+ X_{ij}\ne0\ \Longrightarrow\ a_i=b_j,\quad X_{ij}=u_i v_j,
+ \qquad
+ X_{ij}=0\ \Longrightarrow\ a_i>b_j .
+\]
+Consequently $A_{ij}(z)=u_i v_jz^{a_i-b_j}$ is a rank-one
+witness whose poles are confined to $S$.
+\end{lemma}
+\begin{proof}
+For any closed alternating walk of prescribed positions, a
+rank-one matrix has equal products on the two sets of alternate
+edges. These polynomial identities also hold on the closure. Form the bipartite graph
+of prescribed nonzero edges, including isolated row and column
+vertices. Assign factors in each component by setting a root
+factor to one and propagating along a spanning tree. Every other
+nonzero edge is consistent by the walk equations.
+
+Contract the components. For each prescribed zero draw an arrow
+from its row component to its column component. A directed cycle,
+including a loop, would give a closed walk by joining each incoming
+column to the next outgoing row by an odd path of nonzero edges
+within the component. The zero edges then all have the same parity.
+One alternate product vanishes and the other does not. The directed
+graph is acyclic, so choose integer labels strictly decreasing
+along its arrows and use them for the original vertices.
+Conversely, with these labels replace the entries of $A(z)$ on
+$S$ by the corresponding entries of $X$. The resulting sum of
+a rank-one matrix and a supported correction is regular at zero
+with value $X$. This gives the required limit over $K$ even when $k$ is finite.
+The factors were chosen over $k$.
+\end{proof}
+
+Put $P_i=\{j:a_i<b_j\}$ and $p_i=|P_i|$. These column sets are
+nested. Order the rows so $P_1\supseteq\cdots\supseteq P_m$, and
+write $S_i$ for the editable columns in row $i$. In particular
+$P_i\subseteq S_i$. On a rectangular set free of poles, evaluating
+$A(z)$ at zero gives a matrix over $k$ of rank at most one by
+vanishing of the two-rowed minors. It agrees with $X$ off $S$.
+Thus the specialization gives a completion over $k$ on each
+pole-free rectangle.
+
+\section{Upper bounds with moving edits}\label{sec:up}
+
+Transpose if necessary so that $n=N$. Rows with $p_i=0$ cost at
+most one rank in total. For the other rows use dyadic classes
+$P\le p_i<2P$, where $P$ is a power of two. Vertical concatenation
+adds at most the sum of the ranks.
+
+\begin{lemma}[Accounting for agreements]\label{lem:accounts}
+Let a class have $M$ rows. Take a set $C$ of $P$ columns common to
+their pole sets. Suppose some matrix of rank at most $b$ on these
+rows and $C$ agrees with $X$ in $H$ positions. For any real
+$w>0$ the class can be fitted with rank at most
+$b+\lceil P/w\rceil$ and at most
+\[
+ \sum_i |S_i|+Mw-H
+\]
+edits, where the sum runs over this class.
+\end{lemma}
+\begin{proof}
+Group the counts by $\lfloor(p_i-P)/w\rfloor$. In each group
+let $P_l$ be the largest pole set. Use the rank-one specialization
+outside $P_l$, extended by zeros on $P_l$. Add the common rank-$b$
+matrix on $C$ just once over the class, extending it by zeros
+elsewhere. In row $i$ outside $P_l$ at most $|S_i|-p_i$ edits
+are needed. Inside $P_l$ at most $p_l$ are needed, less all
+agreements guaranteed on $C$. Since $p_l-p_i<w$, summation proves
+the bound on the total number of changed entries, whose positions
+may lie anywhere in the class.
+\end{proof}
+
+\begin{lemma}[Fitting a rectangle]\label{lem:code}
+For $1\le P\le U$ put $R=f(P)$ and $h=P/R$.
+On any $M$-by-$P$ matrix over $k$, rank at most $10R$ suffices
+for at least $Mh/4$ agreements.
+\end{lemma}
+\begin{proof}
+For an infinite field copy $\lceil\sqrt P\rceil$ columns and
+zero out the others. For a finite field set $A=\log(eT/P)$.
+Then $hA=RB$, $1\le R\le q$ and
+\[
+ \log(q/R)=\tfrac12(A-1-\log A)\le A/2 .
+\]
+If $h<2$ we may copy the whole matrix since $P<2R$.
+Otherwise put $a=\lfloor h\rfloor$ and $b=1+\lceil8R\rceil$.
+Use a random $b$-by-$P$ matrix $D$ with independent uniform entries.
+The words $vD$ for row vectors $v$ with first coordinate one are
+uniform and pairwise independent, since any two such distinct
+vectors are linearly independent.
+
+For a fixed target row the probability that a given word agrees
+in exactly $a$ coordinates is
+\begin{align*}
+ \binom Pa q^{-a}(1-1/q)^{P-a}
+ &\ge \exp\{-a\log(qa/P)-2P/q\}\\
+ &\ge \exp\{-5RB/2\}.
+\end{align*}
+Indeed $\binom Pa\ge(P/a)^a$, $\log(1-1/q)\ge-2/q$,
+$a\le h$, and $P/q\le h\le RB$.
+The expected number of such words is at least
+$\exp(8R\log q-5RB/2)>2$ for $q\ge2$, since $B=1+\log q$.
+Its variance is at most its mean. Thus with probability at least
+one half some word has the desired number of agreements. By
+linearity of expectation a common choice of $D$ works for at least
+half of the target rows. Picking these words and using zero on
+the other rows gives rank at most $b\le10R$ and at least $Mh/4$
+agreements.
+\end{proof}
+
+For $P\le U$ use $w=h/4$ in Lemma~\ref{lem:accounts}.
+The resulting rank is at most $15f(P)$ with no extra edits.
+The sum over these dyadic classes is $O(f(\min(N,U)))$.
+Indeed for $x\le U$ and $j\ge0$ with $x/2^j\ge1$,
+\[
+ f(x/2^j)\le f(x)\,2^{-j/2}\sqrt{1+j\log 2}.
+\]
+Use this with the largest dyadic value and monotonicity of $f$.
+
+For $P>U$ choose $w=P/Q$. If $Q=q$, the most frequent field
+value on the common rectangle gives $H\ge MP/q$ with one rank.
+Otherwise $Q=1/\eps$ and even $H=0$ suffices because
+$Mw=\eps MP\le\eps\sum_i |S_i|$. In either case the cost is at
+most $(1+\eps)\sum_i|S_i|$ and the rank is $O(Q)$.
+There are $O(\log(eN/U))$ such classes when $N>U$. This proves
+the upper estimate in \eqref{eq:uniform}.
+
+For $\eps\ge1$ group all positive counts by
+$\lfloor\log_{1+\eps}p_i\rfloor$. In each group use the
+specialization outside its largest pole set, setting the rest to
+zero. The excess per row is at most $\eps p_i$, so one rank per
+group suffices. This proves the upper bound in \eqref{eq:large}.
+
+\begin{proposition}[Elementary bounds at equal budgets]
+For $t=\lceil\sqrt N\rceil$ and any field,
+$G_k(m,n;0)\le t+\lceil(N-t)/t\rceil$. For inputs taking at most
+$h\ge2$ distinct values an alternative upper bound is
+$3+2\lfloor\log_{h/(h-1)}N\rfloor$.
+\end{proposition}
+\begin{proof}
+For the first bound transpose to put the shorter side on the rows.
+Copy the first $t$ rows in decreasing order of $p_i$ exactly, saving
+at least $tp_{t+1}$ edits from the original budget, where
+$p_{N+1}=0$. Split the remaining rows into consecutive groups
+of size at most $t$. For a group $[l,j]$ set its largest pole set
+to zero and use the rank-one specialization elsewhere. This costs
+at most $t(p_l-p_j)$ extra edits. These differences telescope to
+at most the savings. Each such group adds at most one rank.
+
+For the second bound again put the shorter side on the columns.
+Group the positive counts by $\lfloor\log_{h/(h-1)}p_i\rfloor$.
+On the largest pole rectangle of each group $[l,j]$ fill the most
+frequent value. At most $(1-1/h)p_l\le p_j$ edits per row on
+average suffice there. The rank-one specialization on its complement
+uses at most $|S_i|-p_i$ edits in each row. The cost is within
+budget, with two ranks per group and one for zero counts.
+\end{proof}
+
+\section{Matching lower bounds}\label{sec:low}
+
+Use $L$ row and column classes indexed from $0$ to $L-1$, with sizes
+$x_i$ and $y_i$ and both totals equal to $m_0\le N$. Put ones on
+the diagonal blocks and zeros below. On the strictly upper blocks
+there are $s_0=\sum_{i<j}x_i y_j$ positions that we can fill as we
+wish. Pad with zeros to the requested dimensions. The matrix with
+block values $z^{i-j}$ on the unpadded square and zero elsewhere has
+rank one for $z\ne0$. Replace its entries above the block diagonal
+by the chosen entries. This gives $\br_X(1)\le s_0$.
+
+\begin{lemma}[Sampling and agreement]\label{lem:sample}
+Suppose $x_i y_j\ge D$ for $i\ge j$. Any matrix of rank at most $r$
+within $(1+\eps)s_0$ edits of $X$ must agree on at least
+\[
+ (L-r)D-\eps s_0
+\]
+strictly upper positions.
+\end{lemma}
+\begin{proof}
+Choose one uniform row and one uniform column independently in
+each class. In the selected square, restoring edits on and below
+its diagonal produces an upper triangular matrix with diagonal ones.
+Thus there must be at least $L-r$ such edits in every sample.
+Each individual changed entry there has sampling probability
+at most $1/D$, so there are at least $(L-r)D$ changes on or below
+the block diagonal. The budget then implies the claim.
+\end{proof}
+
+We will choose the upper entries to rule out agreement on $t$
+of them with any matrix of rank at most $r$. If $t>s_0$ this is
+automatic. For $1\le t\le s_0$ over $\F_q$, choose the upper
+entries independently and uniformly. The probability that any
+matrix of rank at most $r$ agrees on at least $t$ upper entries
+is at most
+\begin{equation}\label{eq:count}
+ q^{2m_0r}\binom{s_0}{t}q^{-t}
+ \le \exp\left(2m_0r\log q-t\log\frac{qt}{e s_0}\right).
+\end{equation}
+Only the restriction to the $m_0$-square is counted, by writing it
+as a product of inner dimension $r$. Over an infinite field one can
+avoid all such agreements if $t>2m_0r$. For each choice of $t$ positions,
+the corresponding $t$ polynomials in $2m_0r$ factor entries satisfy
+a nonzero polynomial relation by algebraic dependence. Their
+finite product is nonzero, so there exists a choice of upper
+entries over $k$ where it does not vanish.
+
+\subsection{Equal class sizes below the cutoff}
+
+Take $L=\lfloor f(N)/64\rfloor$. Whenever this or a later choice
+gives $L<2$, the corresponding lower bound with an absolute constant
+follows from $G_k\ge1$ by taking a nonzero rank-one matrix.
+Use $x_i=y_i=b=\lfloor N/L\rfloor$, $D=b^2$ and
+$r=\lfloor L/4\rfloor$. We have $\eps L\le1/16$ by $f(U)\le\sqrt3 Q$
+when $U$ is finite and $\eps Q\le1$. For $\eps=0$ the claim holds
+directly. Since $s_0<L^2D/2$, Lemma~\ref{lem:sample} requires at
+least $t=\lceil LD/2\rceil$ upper agreements.
+
+Over an infinite field $b>L$ by $L\le\sqrt N/64$, so
+$t>2m_0r$. Over a finite field put $A=\log(eT/N)$. Then
+\[
+ \log\frac{qt}{e s_0}
+ \ \ge\ \log\frac{q}{eL}
+ \ \ge\ \log(64/e)+\tfrac12(A-1-\log A)\ \ge\ A/4.
+\]
+The last inequality follows by minimizing at $A=2$ for $A\ge1$.
+Also $b\ge N/(2L)$, whence
+$bA\ge 2048 LB$ by $L^2\le NA/(4096B)$.
+Therefore $tA/4\ge Lb^2A/8>2m_0r\log q$.
+Equation~\eqref{eq:count} gives a choice of entries excluding
+all ranks at most $r$.
+
+\subsection{Unequal class sizes above the cutoff}
+
+Here $Q$ is finite. For the infinite-field case of this subsection
+only, use $B=d=1$, so $U=Q^2 B/d$ in both cases. Set
+\[
+ \gamma=1+256/Q,\qquad b=\lceil8QB/d\rceil,\qquad
+ L=\left\lfloor Q\log(eN/U)/1024\right\rfloor .
+\]
+Use the class sizes
+\[
+ x_i=\lceil b\gamma^i\rceil,\qquad
+ y_i=\lceil b\gamma^{L-1-i}\rceil,\qquad D=b^2\gamma^{L-1}.
+\]
+By $b\le9QB/d$ and $\gamma^L\le(eN/U)^{1/4}$,
+\[
+ m_0\le 2b\frac{\gamma^L}{\gamma-1}
+ \le (18/256)U(eN/U)^{1/4}\le N .
+\]
+We have $x_i y_j\ge D$ for $i\ge j$, and
+\[
+ s_0\le4LD/(\gamma-1)=LDQ/64,\qquad
+ \frac{D}{m_0}\ge\frac{b}{2(1+Q/256)}\ge 3B/d .
+\]
+For $r=\lfloor L/4\rfloor$ and $\eps Q\le1$ the sampling lemma
+again requires at least $t=\lceil LD/2\rceil$ upper agreements.
+Over infinite fields $t>2m_0r$. Over $\F_q$ we have
+\[
+ \log\frac{qt}{e s_0}\ge\log\frac{32q}{eQ}\ge d,\qquad
+ td\ge LDd/2>2m_0r\log q .
+\]
+Thus an avoiding assignment exists in both cases. This proves
+the second lower bound in \eqref{eq:uniform}.
+
+\subsection{Large allowance and an explicit binary example}\label{sec:binary}
+
+For any $\eps\ge0$ take $a=\lceil4(1+\eps)\rceil$,
+$x_i=a^i$, $y_i=a^{L-1-i}$ and use zero above the diagonal blocks.
+Choose $L$ maximal with $(a^L-1)/(a-1)\le N$. Then $D=a^{L-1}$
+and $(1+\eps)s_0<LD/3$ since $s_0<LD/(a-1)$.
+Restoring the sampled square as in Lemma~\ref{lem:sample} shows
+that every allowed edit leaves rank greater than $2L/3$.
+Here $L\ge1$ and $N<a^{L+1}$, which gives the lower bound
+in \eqref{eq:large} and finishes Theorem~\ref{thm:main}.
+This construction witnesses the logarithmic order for fixed fields
+at zero allowance and for all fields at any fixed positive allowance.
+
+For example $a=4,L=2$ gives a five-rowed matrix with first row
+$(1,1,1,1,0)$ and four copies of $(0,0,0,0,1)$.
+Its border budget at rank one is exactly one since its rank is two.
+The ordinary budget is four over any field. Indeed if the first row
+of a rank-one candidate vanishes on the first four entries, these
+four entries are lost. Otherwise each of the other four rows must
+differ from its target, and zeroing the first row attains four.
+
+\subsection{Symmetric lower bounds and bounded alphabets}
+
+\begin{proof}[Proof of Corollary~\ref{cor:graph}]
+In both lower constructions round $L$ down to the nearest even
+integer. A loss of less than two is harmless. If the prescription
+gives $L<2$, use the all-ones matrix minus the identity. Its
+border budget is at most $N$ while reaching zero costs
+$N(N-1)>2N$ for $N\ge4$. This supplies the required constant
+lower bound.
+
+For $L\ge2$ reverse the order of the column classes, keeping
+the order within each class. Since $y_j=x_{L-1-j}$, the classes
+on the two axes now coincide. The matching blocks are on the
+block antidiagonal, away from the main diagonal because $L$ is
+even. The strictly upper region in the original ordering becomes
+the symmetric region with class indices summing to less than
+$L-1$. Set all main diagonal entries to zero, and choose one
+free value per unordered off-diagonal pair in that region.
+The rank-one witness has block values $z^{i+j-L+1}$, so even
+the witnessing degeneration is symmetric. The correction count
+still counts ordered entries.
+
+Apply the sampling argument in the original column ordering.
+It requires agreement on at least $(3/4-1/32)LD$ upper positions, using
+$\eps L\le1/16$ in the first range and $\eps s_0\le LD/64$ in
+the second. At most $m_0$ agreements can come from forced diagonal
+zeros. Here $m_0\le LD/6$ since $b\ge6$ in the first range and
+$D/m_0\ge3$ with $L\ge2$ in the second. Thus the approximant
+must match at least $\lceil LD/4\rceil$ upper positions belonging
+to distinct free pairs. This reasoning requires no symmetry of
+the approximant.
+
+Use $t=\lceil LD/4\rceil$ in the avoidance arguments, taking only
+subsets of positions from distinct free pairs. The number of such
+subsets is bounded by the same binomial coefficient and their
+coordinates are independent. In the first range
+$\log(qt/(e s_0))\ge\log(q/(2eL))\ge A/4$, and $tA/4>2m_0r\log q$
+by $bA\ge2048LB$. In the second range the corresponding logarithm
+is at least $\log(16q/(eQ))\ge d$ and
+$td\ge LDd/4>2m_0r\log q$. The infinite-field inequality
+$t>2m_0r$ follows from $b\ge6$ or $D/m_0\ge3$, respectively.
+This proves the symmetric lower bound with the same order.
+
+For a binary lower bound take the explicit construction of
+Section~4.3 with $a=8$ and even $L$, then reverse the columns
+by classes. This gives a simple graph and works for every
+$0\le\eps\le1$. Conversely if $X$ uses at most $h$ values, a
+constant on the common rectangle gives at least $MP/h$ agreements.
+Taking $w=P/h$ in Lemma~\ref{lem:accounts} costs at most $h+1$
+rank per dyadic class at zero allowance. This proves the remaining
+claims over arbitrary fields.
+\end{proof}
+
+\section{Keeping the editable positions fixed}\label{sec:fixed}
+
+We now allow arbitrary initial rank. Let $\cL$ be a linear space
+of matrices over $K$ and write
+\[
+ a_{\cL}(X)=\min_{E\in\cL}\rk(X-E),\qquad
+ b_{\cL}(X)=\min\{r:X\in\overline{\cD_r+\cL}\}.
+\]
+When $\cL$ is the coordinate space on a set $S$ we write $a_S,b_S$.
+The ordinary rank in this section is over the algebraically closed
+field. We use the following valuation representation to work with
+points in the closure.
+
+\begin{lemma}[Valuation representation]\label{lem:extract}
+If $b_{\cL}(X)\le r$, there is a field extension $L/K$ with a
+valuation ring $\V$ containing $K$, maximal ideal $\fl$, and residue
+field $\kappa$ such that
+\[
+ A+E=X+O(\fl),\qquad \rk_L A\le r,\quad E\in\cL\otimes_K L .
+\]
+Here $O(\fl)$ means entrywise membership in the maximal ideal.
+\end{lemma}
+\begin{proof}
+Use independent variables for the factors of a product $A$ of inner
+dimension $r$ and for the coordinates of $E$ in a basis of $\cL$.
+Let $L$ be their rational function field. Evaluation at $X$ gives
+a homomorphism from the $K$-algebra generated by the entries of
+$A+E$ into $K$. Indeed polynomial relations on the generic sum hold
+on its image and therefore on the closure. Localize at the kernel
+and choose a valuation ring of $L$ dominating this local ring
+\cite[Lemma 10.50.2]{Stacks}. Reduction then gives $X$.
+\end{proof}
+
+\begin{theorem}[Sharp support bound]\label{thm:fixed}
+Suppose $b_S(X)\le r$, where $r\ge1$ is an integer, and $a=a_S(X)$.
+Then
+\[
+ |S|\ \ge\ \sum_{j\ge1}(a-jr)_+
+   =r\binom{\ell}{2}+\ell v,\qquad
+ a=\ell r+v,\quad 0\le v<r .
+\]
+Equality is possible for every $a,r$, in any dimensions accommodating
+an $a$-rowed square minor. If each row has at most $D$ editable
+positions then $a\le (D+1)r$, also sharp.
+\end{theorem}
+\begin{proof}
+First assume the row bound. Use the valuation representation
+$A+E=X+O(\fl)$ of Lemma~\ref{lem:extract}, with $\rk A\le r$ and
+$E$ supported on $S$. Select independent rows of $A$ using a maximal
+size nonzero minor of minimum valuation. All rows are combinations
+of these with integral coefficients by Cramer's rule. Delete the
+at most $rD$ columns with an editable position in a selected row.
+On the remaining columns $A$ is integral, so its reduction gives a
+completion of rank at most $r$. This includes $A=0$. A completion
+over $\kappa$ implies one over $K$ by the weak Nullstellensatz
+applied to minors and prescribed entries. Restoring the deleted
+columns costs at most $rD$ rank.
+
+For $j\ge1$ remove all $k_j$ rows having at least $j$ editable
+positions. Restriction preserves the border rank budget. The remaining
+matrix has an ordinary completion of rank at most $jr$. Thus
+$k_j\ge(a-jr)_+$, and summing gives the bound.
+
+For equality take $v$ identity blocks of size $\ell+1$ and $r-v$
+of size $\ell$, omitting empty blocks and padding with zeros. Allow
+edits only strictly above the diagonal inside each block. Ordinary
+rank cannot drop. In each block the rank-one matrix
+$(z^{i-j})_{ij}$ tends to the identity after cancelling the entries
+strictly above the diagonal. This uses precisely the displayed number
+of positions. Taking all blocks of size $D+1$ attains the row bound.
+\end{proof}
+
+
+\section{An exact formula for rectangular edit spaces}\label{sec:rect}
+
+For a matrix $Q:V\to W$, write $\pi_Q$ for the quotient map
+$W\to W/\im Q$. We work over $K$ as in Section~\ref{sec:fixed}.
+\begin{theorem}[Disjoint rectangles]\label{thm:rectangles}
+Suppose that in some row and column bases $\mathcal L$ consists of all
+matrices supported on $\bigcup_i I_i\times J_i$, with the $I_i$
+pairwise disjoint and the $J_i$ pairwise disjoint. Write $\pi_Q$
+for the quotient of $W$ by $\operatorname{im}Q$. Then
+\[
+ b_{\mathcal L}(X)=
+ \min_{Q,E\in\mathcal L}\left\{\rk Q+
+ \rk\big(\pi_Q(X-E)|_{\ker Q}\big)\right\},
+ \qquad b_{\mathcal L}(X)\le a_{\mathcal L}(X)\le 2b_{\mathcal L}(X).
+\]
+A pole of order at most one suffices to attain the border minimum.
+\end{theorem}
+\begin{proof}
+Fix $Q,E$ on the right and use independent bases making
+$Q=\left(\begin{smallmatrix}I_k&0\\0&0\end{smallmatrix}\right)$,
+where $k=\rk Q$. Write $X-E=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$.
+Here the quotient restriction has matrix $D$. With $H_z=A+z^{-1}I_k$,
+the matrix
+\[
+ \begin{pmatrix}H_z&B\\C&D+CH_z^{-1}B\end{pmatrix}
+\]
+has rank $k+\rk D$ for generic $z$ by its Schur complement.
+Adding $E-z^{-1}Q$ gives a regular sum at zero with value $X$ since
+$H_z^{-1}=z(I_k+zA)^{-1}$. This direction works for every edit space,
+including $Q=0$. Undoing the bases restores the allowed edits.
+
+Conversely put $r=b_{\mathcal L}(X)$. As in Lemma~\ref{lem:extract},
+take a valuation ring with residue field $\kappa$ and
+$A_0+E_0=X+O(\fl)$, $\rk A_0\le r$, $E_0$ in the extended edit
+space. Diagonalize each rectangular block of $E_0$ by minimum-valuation
+pivots. The row and column operations are invertible over the ring,
+preserve the edit space, and act independently by disjointness.
+Order the resulting bases with the $k$ negative-valuation pivots
+first, keeping track of the allowed positions. In these coordinates
+the first $k$ diagonal entries of $E_0$ form a diagonal matrix
+$\Lambda$ with $\Lambda^{-1}=O(\fl)$. The rest is integral.
+
+The leading block of the transformed $A_0$ is $-\Lambda+G$ with
+$G$ integral. Its inverse belongs to $O(\fl)$ since
+$I_k-\Lambda^{-1}G$ reduces to the identity. The other blocks of
+$A_0$ are integral. Its Schur complement has rank at most $r-k$
+and reduces to the lower right block of $A_0$, because the product
+through the inverse vanishes upon reduction. For $k=0$ simply
+reduce the entire matrix.
+
+In the residue bases take $Q$ to have ones at the $k$ pole positions
+and zeros elsewhere, and $E$ to be the reduction of the integral
+part of the transformed $E_0$. Undo the residue basis changes.
+Then $Q,E$ belong to the edit space over $\kappa$ and the restriction
+in the theorem has rank at most $r-k$, by reduction of minors.
+Such a pair exists over $K$ as well. Indeed the conditions
+$\rk Q=k$ and
+\[
+ \rk\begin{pmatrix}Q&X-E\\0&Q\end{pmatrix}\le r+k
+\]
+are polynomial equations and the nonvanishing of one chosen minor.
+The displayed block rank is $2k+\rk(\pi_Q(X-E)|_{\ker Q})$ by
+elimination. Adjoin the inverse of the nonzero minor and apply the
+weak Nullstellensatz over the algebraically closed field $K$.
+Finally, in the first bases $\rk(X-E)\le 2k+\rk D$, giving the
+factor two. The other inequality follows from closure.
+\end{proof}
+
+For a matching of editable positions the formula amounts to deleting
+any subset of matched rows and their paired columns at unit rank cost
+per pair, then minimizing ordinary completion rank on what remains.
+Indeed $Q$ selects exactly the deleted positions with its nonzeros.
+
+
+The factor two is attained on a matching. In dimension $2d$ take
+$X=\left(\begin{smallmatrix}0&I_d\\I_d&0\end{smallmatrix}\right)$
+and allow changes on the diagonal of its top left block.
+Every completion is invertible, whereas deleting the matched rows
+and columns leaves a zero square. Thus $a_{\cL}=2d$ and $b_{\cL}=d$.
+
+
+\section{Moving edits at arbitrary initial rank}\label{sec:general}
+
+For the first two parts of Theorem~\ref{thm:higher}, fix a
+support $S$ of size $s=\br_X(r)$ that witnesses membership in
+the closure. Apply Lemma~\ref{lem:extract} to the coordinate
+space on $S$ and factor the low-rank term over $L$ as
+\[
+ A_{ij}=x_i y_j,\qquad x_i\in L^{1\times r},\quad y_j\in L^{r\times1}.
+\]
+A position is \emph{prescribed} if it is outside $S$. On those
+positions $A_{ij}\in\V$ and its residue is $X_{ij}$.
+Call a position \emph{exceptional} if $A_{ij}\notin\V$ or if
+$A_{ij}\in\V$ but its residue does not belong to $k$. Thus the
+exceptional set is contained in $S$ and can be strictly smaller.
+Put $p_i$ equal to the number of exceptional positions in row $i$.
+Transpose first so the number of columns is $N$.
+
+\subsection{A common set of columns}
+
+\begin{lemma}\label{lem:local}
+Among rows with $p_i\le D$ all exceptional positions lie in at
+most $2rD$ columns. On the remaining rectangle, the residues
+form a matrix of rank at most $r$ over $k$ agreeing with $X$ at
+every prescribed entry.
+\end{lemma}
+\begin{proof}
+On the rows in question, take a maximal size nonzero minor of
+minimum valuation in $A$. If the rank is zero there is nothing
+to prove. As in Theorem~\ref{thm:fixed}, the selected rows generate
+all rows over $\V$ by Cramer's rule. Remove the at most $rD$
+columns exceptional in these rows. The remaining matrix is
+integral, and the selected rows reduce to a matrix $Y$ over $k$
+with at most $r$ rows. Every residue row is $\alpha Y$ for a
+row of coefficients in $\kappa$.
+
+Take the finite-dimensional $k$-span of $1$ and all coefficients
+that occur in these rows. In a basis beginning with $1$, expand
+the coefficients. Each component row for a basis vector other
+than $1$ lies in the $k$-row span of $Y$. Its support is contained
+in the exceptional positions of the corresponding original row,
+hence has size at most $D$. All component rows together admit a
+basis chosen from them of size at most $r$. The union of these
+basis supports covers every remaining non-$k$ residue and uses
+at most $rD$ more columns. After removing them all residues lie
+in $k$ and the rank bound follows by reduction of minors.
+\end{proof}
+
+Rows with $p_i=0$ are dealt with together at rank cost at most
+$r$. Group the other rows by $P\le p_i<2P$, $P$ a power of two.
+For one such class let $M$ denote its row count and let $U$ be
+the union of its exceptional columns. Write $w=|U|$, so that
+\begin{equation}\label{eq:width}
+ P\le w\le\min(N,4rP).
+\end{equation}
+Use the residue matrix from Lemma~\ref{lem:local} outside $U$,
+at rank at most $r$ per class. On the remaining $M$-by-$w$
+rectangle, every agreement on $S$ frees one edit for use on
+a prescribed entry.
+
+\subsection{Sampling with a bounded number of deletions}
+
+We count the minors that can be selected from a sample after
+deletions, allowing the sample to be much longer than the rank.
+The proof uses the defining-set sampling idea of Clarkson and
+Shor \cite{CS}. See also \cite{CGLS} for sampling with deletions
+in abstract optimization.
+
+For a list of vectors in $L^r$ and $1\le b\le r$, choose a
+minimum-valuation nonzero minor of order the smaller of $b$
+and the rank of the list. Resolve all ties in fixed orders on
+the original indices and coordinate sets, including when taking
+sublists. The selected pair consists of the minor's column
+indices $B$ and coordinate indices $I$, with the empty pair
+at rank zero.
+
+\begin{lemma}[Counting after deletions]\label{lem:thin}
+On deleting at most $l$ members of a fixed list, the number of
+possible selected pairs is at most
+\[
+ \left(e(1+l/b)\right)^b .
+\]
+The indices refer to occurrences, including for repeated vectors.
+\end{lemma}
+\begin{proof}
+The case $l=0$ is immediate. For each possible pair fix one
+witnessing deletion set. Independently retain each element of
+the original list with probability $\rho=b/(b+l)$. If all indices
+of the chosen minor survive and the witnessing deletion set is
+avoided, the selected pair is unchanged. Indeed the smaller list
+still admits that minor and no better one can appear. The event
+has probability at least $\rho^b(1-\rho)^l$. These events for
+different pairs are disjoint. Taking reciprocals and using
+$(1+b/l)^l\le e^b$ proves the assertion.
+\end{proof}
+
+For the next lemma let $\mathcal T$ be either $k$ or a finite
+input alphabet in $k$. Call a position bad if $A_{ij}$ has a
+pole or if its residue lies outside $\mathcal T$. Bad positions
+belong to $S$. Every other position is good, with label
+$g_{ij}=\overline{A_{ij}}\in\mathcal T$. We use this residue
+label even at good positions in $S$ where $g_{ij}\ne X_{ij}$.
+When $\mathcal T=k$ the bad positions are exactly the exceptional
+positions.
+
+\begin{lemma}[A common list of choices]\label{lem:sampled}
+Take $M$ rows, each with between $P$ and $2P$ bad positions,
+and a set of $w$ columns containing all their bad positions.
+Fix $H\ge1$ and $\max(1,r-2)\le b\le r$.
+There is a common sample of columns and a division of the rows
+into retained and discarded rows with the following properties.
+\begin{enumerate}
+\item In a retained row let $\Lambda_i$ be the $\V$-module generated
+by all good sample occurrences in that row. Apply the preceding
+selection with cap $b$ to those occurrences. Across retained rows
+there are at most $(C_0 H)^b$ distinct selected pairs, for an
+absolute $C_0$.
+\item If $M_0$ rows are discarded, the number $E$ of good positions
+in retained rows among the $w$ columns with $y_j\notin\Lambda_i$
+satisfies
+\begin{equation}\label{eq:charge}
+ E+4rP M_0\le MP/(4H).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Draw $t=\lceil 8rwH/P\rceil$ columns independently and uniformly
+with replacement, shared by all rows. A finite list of vectors in
+$L^r$ is generated over $\V$ by at most $r$ of its members. Take
+a minimum-valuation minor of full nonzero rank and use Cramer's
+rule. The empty list works for the zero module.
+
+In a fixed row consider $t+1$ draws. At most $r$ good occurrences
+are outside the module of the other good occurrences, since every
+generating sublist must include each such occurrence. By exchangeability
+the probability that the last draw is such an occurrence is at most
+$r/(t+1)$. Conditioning on the first $t$ draws, this probability
+is the proportion of good positions missed by their module among
+the $w$ columns. The expected number missed over all rows is at
+most $Mwr/(t+1)\le MP/(8H)$. This leave-one-out estimate is
+related to sample compression \cite{HK}.
+
+Discard a row if more than $l=\lceil128rH\rceil$ bad occurrences
+were drawn in it. The mean number of bad draws is at most
+$2Pt/w\le18rH$. A union bound over $l$ draws gives discard
+probability at most $(18e/128)^l\le 2^{-128rH}$, also valid if
+$l>t$. Thus the expectation of $4rP M_0$ is at most $MP/(8H)$.
+Choose a realization satisfying \eqref{eq:charge}. Since $r/b\le3$,
+Lemma~\ref{lem:thin} gives the stated count, for example with
+$C_0=1100$. No independence between different rows is needed.
+\end{proof}
+
+The discarded rows can always be fitted with rank at most $r$
+and at most $4rP M_0$ prescribed errors. Indeed every exceptional
+position is bad, so Lemma~\ref{lem:local} gives an exact fit on
+prescribed positions outside at most $4rP$ columns. Set the other
+columns to zero. The bound $4rP$ is independent of $w$.
+
+\subsection{Fitting the sampled groups}
+
+First use $b=r$. Group retained rows by their selected pair.
+The selected columns $B$ generate the whole module of good sampled
+vectors in that row. For each $y_j$ in that module fix a
+representation $y_j=\sum_{\ell\in B} c_{\ell j}y_\ell$ with
+$c_{\ell j}\in\V$, using the sample indices to denote the
+corresponding drawn columns. On the group,
+\begin{equation}\label{eq:decode}
+ A_{ij}\in\V,\qquad
+ \overline{A_{ij}}=\sum_{\ell\in B} g_{i\ell}\bar c_{\ell j}
+ \quad(y_j\in\Lambda_i).
+\end{equation}
+The coefficients depend only on $B$ and the column. Membership
+in the module is likewise common to the group.
+
+\paragraph{Finite input alphabets.}
+Set $\mathcal T=\mathcal A$, $H=h$, and group rows by the
+number of bad positions, using classes $[P,2P)$.
+Sample among all $w=N$ columns. Subdivide each retained group
+by the ordered list of its generator labels in $\mathcal A$.
+This gives at most $h^r(C_0h)^r$ groups. Within each group the
+prediction in \eqref{eq:decode} is common. Use it wherever defined
+and in $\mathcal A$. On all other columns use a most frequent
+input value in the group and column. Each group costs at most
+one rank. Every bad position in the retained rows is in the
+latter region, since a pole cannot lie in the module and the
+membership test excludes all other bad positions.
+
+Let $F$ be the number of entries filled by most frequent values.
+By \eqref{eq:charge}, $M_0\le M/2$, so $F\ge MP/2$. At most
+$E$ of those entries are prescribed, since every prescribed
+position in the module is correctly predicted. There are at most
+$(1-1/h)F$ disagreements in the region. Elsewhere in retained
+rows there is no prescribed error. Including the discarded rows,
+the excess over the original budget on the class is at most
+\[
+ E+4rP M_0-F/h\le MP/(4h)-MP/(2h)\le0 .
+\]
+The rank cost per class is at most $(C h^2)^r$.
+
+\paragraph{Unrestricted inputs.}
+Set $\mathcal T=k$ and take $U$ from \eqref{eq:width} as the
+sampling region. Outside $U$ use Lemma~\ref{lem:local}. On the
+module apply a $k$-linear functional fixing $1$ on the span of
+$1$ and the coefficients in \eqref{eq:decode}. Use the resulting
+factors over $k$, and zero outside the module. Each group costs
+at most $r$ rank. This construction gives at most $MP/(4H)$
+prescribed errors including discarded rows, at total rank cost
+at most $2r+r(C_0 H)^r$. For $0<\eps\le1$ use $H=1/\eps$.
+There are at least $MP$ editable entries in the class.
+
+If $k=\F_q$ we can also meet the exact budget with $H=q$.
+Use a uniformly random functional fixing $1$ on each group,
+and a common uniform field element per group outside its module.
+This costs at most $r+1$ rank per group. Every exceptional entry
+of the retained rows agrees with $X$ with probability $1/q$.
+Inside the module this follows from linear independence of the
+residue and $1$ over $k$. Prescribed entries inside the module
+are still correct. Expected savings of at least $MP/(2q)$
+cover the possible $MP/(4q)$ prescribed errors. A choice within
+budget exists, at total class cost at most $(C_1 q)^r$.
+
+In all three bounds combine rows with fewer than $r$ bad
+positions into an initial class. Use Lemma~\ref{lem:local} and
+copy the exceptional columns there, for cost at most $r+2r^2$.
+Then use $P=r,2r,4r,\ldots$ for $O(\log(eN/r))$ classes.
+The initial cost and absolute factors are absorbed in the stated
+bounds by increasing the base constant.
+
+\subsection{Unrestricted values at exact budgets}
+
+For exact budgets with unrestricted values we will use the
+following elementary recovery step on any class.
+\begin{lemma}[Copying columns]\label{lem:pay}
+If a fit on $U$ misses at most $Ma$ prescribed entries, one can
+meet the original budget by adding at most
+$\min(w,\lceil aw/P\rceil)$ rank.
+\end{lemma}
+\begin{proof}
+Copy that many entire columns from $X$, choosing the columns
+containing the most exceptional positions. If all are copied
+the assertion follows at once. Otherwise, since there are at
+least $MP$ exceptional positions, at least $Ma$ of them are now
+correct. All lie in $S$. No new errors are introduced.
+\end{proof}
+
+Use the classes $P=1,2,4,\ldots$. Set $T_*=P^{1/(r+1)}$.
+If $T_*<C_0$ copy $U$ at cost at most $4C_0rP/T_*$.
+Otherwise use the unrestricted construction with $H=T_*/C_0$.
+The rank cost is at most $2r+rT_*^r$. Lemma~\ref{lem:pay}
+costs at most $1+w/(4H)=O(rP/T_*)$ additional rank.
+Summing the geometric series, whose exponent is at least $1/2$,
+gives $G_{k,r}(m,n;0)\le C r N^{r/(r+1)}$.
+
+\subsection{A lower bound uniform in the initial rank}\label{sec:manylower}
+
+Let $L$ be maximal with $r(8^L-1)/7\le N$. Use $r$ copies
+of the binary construction of Section~\ref{sec:binary} with
+base eight and $L$ levels. Thus rows at level $i$ consist of
+$r$ groups of size $8^i$, and columns there of $r$ groups of
+size $8^{L-1-i}$. For $0\le i<L$ use all ones between the
+corresponding groups at level $i$, and zeros elsewhere.
+Pad by zeros. Put $D=8^{L-1}$. Using $r$ separate rank-one
+terms with a common parameter gives
+\[
+ \br_X(r)\le r\sum_{i<j}D8^{i-j}<rLD/7 .
+\]
+After at most twice this budget, choose one row and one column
+uniformly and independently in each group, ordering the groups
+first by level and then by copy. Every position on or below
+the diagonal of the sampled square comes from a block of area
+at least $D$. This includes pairs in different copies. The
+expected number of changes in this triangle is less than $2rL/7$.
+Restoring those entries in a suitable sample gives a unit upper
+triangular matrix of order $rL$. The edited matrix therefore
+has rank greater than $5rL/7$. The sampling counts cross-copy
+edits as well as edits within
+each copy. Since $N/r<8^{L+1}$, this proves the lower bound.
+For square matrices reverse the column levels within each copy
+and round $L$ down to an even integer when $L\ge2$. This gives
+a symmetric binary matrix with zero diagonal, preserving the order
+of the bound. For $N\ge4$ and $L=1$ one may instead use a disjoint
+union of $\lfloor r/2\rfloor$ edges if $r\ge2$, for which the
+budget is zero. If $r=1$, use the all-ones matrix minus the identity
+as in Corollary~\ref{cor:graph}. Finally $G_{k,r}\ge G_k$
+because $\br_X(r)\le\br_X(1)$ for every input. This gives the
+lower bound of \eqref{eq:two} by Theorem~\ref{thm:basic}.
+
+\begin{proposition}[Large allowances]\label{prop:largeall}
+For every $1\le r\le N$, $\eps\ge1$ and every field,
+\[
+ G_{k,r}(m,n;\eps)\asymp_r
+ r\left(1+\frac{\log(N/r)}{\log(1+\eps)}\right).
+\]
+The implied constants are absolute when $\eps\ge4r^2$.
+The same statement holds for any input alphabet containing $0,1$.
+\end{proposition}
+\begin{proof}
+Replace eight in the preceding construction by
+$a=\lceil4(1+\eps)\rceil$, choosing $L$ maximal with
+$r(a^L-1)/(a-1)\le N$. The expected number of changed entries in
+the sampled triangle is less than $(1+\eps)rL/(a-1)\le rL/3$.
+As $N/r<a^{L+1}$, this gives the stated uniform lower bound.
+
+For $\eps\ge4r^2$ put $\gamma=\eps/(2r)\ge2$ and group the
+positive exceptional counts in $[P,\gamma P)$ with
+$P=1,\gamma,\gamma^2,\ldots$. Lemma~\ref{lem:local} confines the
+exceptional positions in a class to at most $2r\gamma P=\eps P$
+columns. Setting those columns to zero costs at most $\eps P$
+additional changes per row, which is covered by the allowance.
+Each class, including the zero counts separately, costs at most
+$r$ rank. Now $\log\gamma\ge\frac14\log\eps$ and
+$\log r\le\frac12\log\eps$, giving the uniform upper bound.
+For $1\le\eps<4r^2$ use the upper bound at $\eps=1$, allowing
+constants depending on $r$.
+\end{proof}
+
+\section{The square-root bound at rank two}\label{sec:tree}
+
+Tree descriptions of rank two appear in tropical geometry and
+generic matrix completion \cite{Dev,Bern}. Proposition~\ref{prop:valued}
+fits prescribed residues over the original field with a rank bound
+independent of tree depth. It includes an offset that will be used
+in the reduction from higher ranks.
+
+\paragraph{Descent to the original field.}
+Suppose the target matrix on a rectangle has the form
+$G+Z$ over $\kappa$, where
+\[
+ G_{ij}=\xi_i c_j,\qquad \xi_i\in k^{1\times b},
+ \quad c_j\in\kappa^{b\times1},\qquad \rk_\kappa Z\le2 .
+\]
+Only entries where $G+Z$ belongs to $k$ are constrained.
+In the application $\xi_i$ records residues at $b$ good sampled pivots.
+For an integer $w\ge1$ put
+\[
+ \ell_k(w)=
+ \begin{cases}
+ 1,& k\ \text{infinite},\\
+ 1+\lfloor\log_q w\rfloor,& k=\F_q .
+ \end{cases}
+\]
+
+\begin{lemma}[Descent with prescribed row features]\label{lem:desc}
+For a rectangle of size $m'$ by $n'$ as above and $D\ge1$, there
+is a fit over $k$ of rank at most
+$4(b+2)\ell_k(n') n'/D$ missing at most $m'D$ constrained entries.
+\end{lemma}
+\begin{proof}
+If $n'\le D$ use zero. Otherwise write $Z$ as a product of inner
+dimension two. On columns with zero right factor apply a $k$-linear
+functional fixing $1$ to the coefficient vectors $c_j$, at rank
+cost at most $b$. This agrees at every constrained entry there.
+On the other columns draw $t=\lceil n'/D\rceil$ uniform samples
+with replacement, unless there are none.
+For a row with $a$ constraints among those columns, the expected
+number lost by setting the row to zero there if none is sampled
+is at most $a(1-a/n')^t\le n'/t\le D$. Choose a sample for which
+the total is at most $m'D$. Assign each hit row to one sampled
+constrained position.
+
+Within a group assigned to column $j_0$, change basis in the
+factorization of $Z$ to put the right factor there equal to
+$(1,0)^\top$. The first left coordinate then equals
+$(G+Z)_{ij_0}-\xi_i c_{j_0}$. Substituting this identity, the
+target on the group has the form
+\[
+ x_{ij}=\xi'_i d_j+\beta_j u_i,\qquad
+ \xi'_i=(\xi_i,x_{ij_0})\in k^{1\times(b+1)},\qquad
+ d_j\in\kappa^{(b+1)\times1},\quad \beta_j,u_i\in\kappa .
+\]
+For $\beta_j\ne0$ choose a $k$-linear functional $\lambda$ on the
+finite-dimensional span of the relevant scalars in $\kappa$,
+with $\lambda(\beta_j^{-1})\ne0$. At all constrained entries,
+\[
+ x_{ij}=
+ \frac{\xi'_i\lambda(d_j/\beta_j)+\lambda(u_i)}
+      {\lambda(\beta_j^{-1})},
+\]
+where $\lambda$ is applied coordinatewise. The formula uses the
+fact that $x_{ij}$ lies in $k$. One functional covers all the
+columns on which its denominator is nonzero. For an infinite
+field a finite union of proper hyperplanes cannot exhaust the dual
+space. For a finite field $\ell_k(n')$ independent uniform
+functionals miss any of the required columns with total failure
+probability at most $n'q^{-\ell_k(n')}<1$. Thus a single list
+of at most $\ell_k(n')$ functionals suffices. Assign each column
+to a working functional. For $\beta_j=0$ use a functional fixing
+$1$ on $d_j$, requiring just the features $\xi'_i$.
+The rank per group is at most $b+1+\ell_k(n')$. The total is
+at most $b+t(b+1+\ell_k(n'))\le 4(b+2)\ell_k(n')n'/D$.
+\end{proof}
+
+\begin{remark}\label{rem:oneoffset}
+When $Z$ has rank at most one, the same division argument with
+features $\xi_i$ alone gives an exact fit of rank at most
+$b+\ell_k(n')$ on all constrained entries. Write $Z_{ij}=u_i\beta_j$
+and use the displayed formula with $\xi'_i,d_j$ replaced by
+$\xi_i,c_j$. No sample is needed.
+\end{remark}
+
+\subsection{Two samples and the integral positions}
+
+Let $A\in L^{M\times w}$ have rank at most two, where $L$ is
+as in Lemma~\ref{lem:extract}, with valuation $\nu$ and
+$\nu(0)=+\infty$. Our constraints are
+\begin{equation}\label{eq:fit}
+ X^*_{ij}=\xi_i c_j+\overline{A_{ij}}
+ \quad\text{if } A_{ij}\in\V
+ \text{ and }\xi_i c_j+\overline{A_{ij}}\in k .
+\end{equation}
+Call an integral position a contact if $\nu(A_{ij})=0$.
+A contact is eligible if it is constrained in \eqref{eq:fit}.
+In particular $X^*_{ij}$ need not be nonzero.
+
+Remove zero row and column factors for now. A change of basis in
+a factorization of inner dimension two gives
+\[
+ A_{ij}=a_i b_j(s_i-t_j),\qquad
+ u_i=-\nu(a_i),\qquad h_j=\nu(b_j).
+\]
+Indeed, choose the first basis vector outside all row kernels
+and column lines, possible since $L$ is infinite. Then the first
+coordinate of every row factor and the second coordinate of every
+column factor are nonzero. Write the factors as $a_i(1,s_i)$
+and $b_j(-t_j,1)^\top$.
+Use the entire pattern
+\[
+ \mathcal I=\{(i,j):\nu(s_i-t_j)\ge u_i-h_j\}
+\]
+of integral entries. In particular it includes unconstrained entries
+even when their residues are outside $k$.
+
+Order the rows by decreasing $u_i$ and columns by increasing $h_j$.
+Whenever $i$ precedes $i'$ and $j$ precedes $j'$, we have
+\begin{equation}\label{eq:gamma}
+ (i,j),(i,j'),(i',j)\in\mathcal I\quad\Longrightarrow\quad
+ (i',j')\in\mathcal I .
+\end{equation}
+This implication is preserved under restriction. Indeed the three differences on the left have valuations at least
+$u_{i'}-h_{j'}$, and their signed sum is the fourth difference.
+This is a $\Gamma$-free ordering of the incidence matrix.
+See \cite{Chordal} for related minimum-rank questions about
+chordal bipartite patterns. We use the ordering to eliminate
+columns as follows.
+
+\begin{lemma}[Eliminating columns]\label{lem:elim}
+Let a pattern obey \eqref{eq:gamma}, let $x_i\in k^{1\times d}$,
+and prescribe $F_{ij}\in k$ on the pattern. Suppose for every two
+columns $j,j'$ one vector $v_{jj'}\in k^d$ satisfies
+\[
+ F_{ij}-F_{ij'}=x_i v_{jj'}
+ \quad\text{on all rows incident to both.}
+\]
+Then $F_{ij}=z_i+x_i y_j$ on the pattern for some $z_i\in k$,
+$y_j\in k^d$.
+\end{lemma}
+\begin{proof}
+Remove the first column $j$ and induct on the remaining columns.
+Among rows incident to $j$ and at least one remaining column,
+choose the first and a remaining neighbor $j'$ of it.
+By \eqref{eq:gamma} every such row is incident to $j'$.
+Set $y_j=y_{j'}+v_{jj'}$. If no such row exists use $y_j=0$.
+For rows incident only to $j$ choose $z_i$ freely to make the
+equation hold. The empty pattern starts the induction.
+\end{proof}
+
+Fix an integer $T\ge1$. Draw $T$ columns uniformly with replacement.
+For each row $i$ let $q_i$ be a drawn eligible contact of largest
+$h$ in that row, if one exists. Write $H_i=h_{q_i}$, using
+$H_i=-\infty$ if absent. Independently draw $T$ rows. In column $j$
+choose a drawn eligible contact $p_j$ of smallest $u$, and write
+$U_j=u_{p_j}$, using $U_j=+\infty$ if absent.
+A choice of the samples has at most $2Mw/(T+1)$ eligible contacts
+with $h_j>H_i$ or $u_i<U_j$. Indeed an additional independent
+draw is a strict record among eligible draws with probability
+at most $1/(T+1)$ by exchangeability, also in the presence of ties.
+We fix such samples.
+
+\subsection{Fitting both strict inequalities}
+
+Use one representative $\pi_h\in L^\times$ of valuation $h$
+for each column weight, and put
+$\beta_j=\overline{b_j/\pi_{h_j}}\in\kappa^\times$.
+As in Lemma~\ref{lem:desc}, partition the columns into at most
+$\ell_k(w)$ groups, each with a common $k$-linear functional
+$\lambda$ nonzero on each $\beta_j^{-1}$ in that group.
+All functionals below need only be defined on a common
+finite-dimensional span containing the finitely many scalars used.
+Write $d_j=\lambda(\beta_j^{-1})$. Use the baseline matrix
+\[
+ B_{ij}=\xi_i\lambda(c_j/\beta_j)/d_j
+\]
+of rank at most $b$ over all columns, using for each column its
+assigned functional. On a constrained position we have
+\begin{equation}\label{eq:baseline}
+ X^*_{ij}=B_{ij}+\lambda(\overline{A_{ij}}/\beta_j)/d_j .
+\end{equation}
+This uses only $k$-linearity and $X^*_{ij}\in k$.
+
+\begin{lemma}[Strict inequalities]\label{lem:core}
+There is a matrix of rank at most $(b+2)T\ell_k(w)$ over $k$
+whose entries on $\mathcal I$ are
+\[
+ \mathbf1_{\{h_j<H_i,\ u_i>U_j\}}\,
+ \lambda(\overline{A_{ij}}/\beta_j)/d_j.
+\]
+\end{lemma}
+\begin{proof}
+Work within a single functional group. Temporarily omit the
+denominator $d_j$ and denote the required numerator by $F_{ij}$.
+Rows or columns without a sample index are set to zero. Partition
+the other rows by $q_i=q$ and columns by $p_j=p$.
+In one pair of parts we claim that Lemma~\ref{lem:elim} applies with
+\[
+ x_i=(X^*_{iq},\xi_i)\in k^{1\times(b+1)} .
+\]
+Fix two columns $j,j'$ in this part. On their common incident rows
+we may assume that at least one of the two required numerators
+is nonzero somewhere, say at $(i_0,j)$, since otherwise take the
+zero vector. Thus $u_{i_0}>u_p$ and $h_j<h_q$.
+The contacts in row $p$ at $j,j'$ imply
+\[
+ \nu(s_p-s_{i_0})=u_p-h_j=u_p-h_{j'} .
+\]
+Indeed at each column the difference involving $s_{i_0}$ has
+strictly larger valuation than the one involving $s_p$.
+Hence $h_j=h_{j'}=h$. For every common incident row $i$ the
+contact at $q$ and integrality at $j$ imply
+\[
+ \nu(t_j-t_q)=u_i-h_q .
+\]
+It follows that $u_i=u_{i_0}=u$ throughout, so both strict
+inequalities hold for both columns on these rows.
+
+Now $\nu(t_{j'}-t_j)\ge u-h$ and
+$\nu(s_i-t_j)\ge u-h>u-h_q$. Consequently the ratio
+\[
+ \frac{\pi_h(t_{j'}-t_j)}{b_q(s_i-t_q)}
+\]
+is integral and its residue $\eta$ is independent of $i$.
+In fact one may replace $s_i$ by $t_j$ in the denominator without
+changing the residue. To see the cancellation, first write
+$\overline{A_{ij}}/\beta_j=\overline{a_i\pi_h(s_i-t_j)}$,
+and do the same for $j'$. Subtracting before reduction gives
+\[
+ F_{ij}-F_{ij'}
+ =\lambda\big(\eta\,\overline{A_{iq}}\big)
+ =X^*_{iq}\lambda(\eta)-\xi_i\lambda(\eta c_q).
+\]
+This gives the required difference on every common incident
+row of the full integral pattern. The use of \eqref{eq:fit} in
+the last display is limited to the sampled entries.
+
+On the incidence pattern for $(q,p)$ the fit is
+$z_i^{p}+x_i y_j^{q}$. Since $i$ determines $q$ and $j$
+determines $p$, the first term over the full group is
+$\sum_p z_i^p\mathbf1_{\{p_j=p\}}$, of rank at most $T$.
+The second has rank at most $(b+1)T$, using row features supported
+on each of the at most $T$ row parts. Divide columns by $d_j$
+and concatenate the functional groups.
+\end{proof}
+
+\subsection{Equal weights and the error count}
+
+\begin{lemma}[One constant weight]\label{lem:tie}
+Consider rectangles with pairwise disjoint row sets and pairwise
+disjoint column sets, in an $M$-by-$w$ array as above.
+In each rectangle suppose either the column weights are constant
+or the row weights are constant. There is a matrix over $k$
+supported on the rectangles which fits \eqref{eq:fit} there at
+rank cost $O((b+2)\ell_k(w)T)$ and with at most $O(Mw/T)$ errors.
+The same bounds hold for fitting $X^*-B$ there.
+\end{lemma}
+\begin{proof}
+If $T\ge w$ or $T\ge M$, copy the constraints at rank at most
+$\min(M,w)$, choosing arbitrary values on the remaining positions
+inside the rectangles. Otherwise put $D_c=\lceil w/T\rceil$
+and $D_r=\lceil M/T\rceil$. First consider a rectangle with all
+$h_j=h$. In row $i$ the integral columns are the points $t_j$ in
+the ball
+\[
+ \nu(s_i-t_j)\ge\delta_i,\qquad \delta_i=u_i-h .
+\]
+These column sets are nested or disjoint by the valuation
+inequality. Order the columns so that all are intervals, for
+example by recursively ordering the maximal proper subsets in
+this finite family augmented with the full set and singletons.
+Partition the order into full consecutive blocks of $D_c$ columns
+and a possible shorter final block. In each row ignore the final
+block and all blocks meeting the ball only partially. This loses
+at most $3D_c$ constraints in that row.
+
+For a full block $J$ define
+$\delta(J)=\min_{j,j'\in J}\nu(t_j-t_{j'})$,
+allowing $+\infty$. When the block is contained in the ball,
+$\delta(J)\ge\delta_i$. Treat the two cases separately.
+\begin{enumerate}
+\item If $\delta(J)>\delta_i$, fix $j_0\in J$. On this block
+the residues equal those of $a_i b_j(s_i-t_{j_0})$, since
+$\nu(a_i b_j(t_j-t_{j_0}))>0$. Over all such rows together
+this is a residue matrix of rank at most one by reduction of
+minors. Apply Remark~\ref{rem:oneoffset} once to this block
+and these rows. The total number of full blocks is at most $T$.
+\item If $\delta(J)=\delta_i$, assign the block to the unique
+ball of threshold $\delta(J)$ centered at any one of its points.
+A row in this case has exactly that ball and threshold.
+Collect all blocks with the same assignment and all rows with
+that ball and threshold. On the resulting rectangle the whole
+matrix $A$ is integral, so its residue has rank at most two.
+Apply Lemma~\ref{lem:desc} with $D=D_c$. Each block has at most
+one assignment and each row has at most one ball with its given
+threshold. Thus the total widths are at most $w$, and the total
+heights at most $M$, across all rectangles of this kind.
+\end{enumerate}
+These fits occupy disjoint positions. Their ranks sum to
+$O((b+2)\ell_k(w)T)$ and the errors are $O(MD_c)$.
+
+When the row weights are constant use the same ordering and
+blocking on rows with block size $D_r$, using the balls
+$\nu(s_i-t_j)\ge u-h_j$ for columns. The partial blocks now
+cost at most $3wD_r$ errors. The first case uses a fixed row
+representative, again giving an integral product of rank at most
+one. In the second case the total widths and heights are still
+bounded by $w$ and $M$. Apply the descent lemmas in the original
+orientation, still with $D=D_c$ for Lemma~\ref{lem:desc}, since
+the features $\xi_i$ are on the rows. This proves the bounds
+for both kinds of rectangles.
+
+For the residual target subtract the baseline on each rectangle
+on which a fit was made. Rectangles without a full block may be
+left identically zero with the same error charge. There are at
+most $2T$ remaining rectangles, each subtraction costing at most
+$b$ rank.
+\end{proof}
+
+\begin{proposition}[Rank two with an offset]\label{prop:valued}
+For every integer $T\ge1$, the constraints \eqref{eq:fit} can be
+met except at most $C Mw/T$ times by a matrix over $k$ of rank
+at most $C(b+2)\ell_k(w)T$. Here $C$ is absolute.
+\end{proposition}
+\begin{proof}
+If there are zero factors, define the baseline on the whole
+array, using $\beta_j=1$ on any zero column factor. It already
+fits every constrained position involving a zero factor. Work
+on the remaining array and extend all corrections by zeros.
+The estimates on this smaller array are bounded by those for
+the original dimensions. Empty arrays need no correction.
+
+Add the fit of Lemma~\ref{lem:core} to $B$. For the equality
+$h_j=H_i$ use Lemma~\ref{lem:tie} on the disjoint rectangles
+of each common weight, fitting $X^*-B$. Do the same for
+$u_i=U_j$. Subtract a third such fit for their intersection,
+where the rectangles are grouped by the pair of weights
+$(H_i,u_i)=(h_j,U_j)$. Each row and column occurs at most once
+within each family. Inclusion-exclusion gives the desired fit
+wherever the three constituent fits are correct, so we count
+errors from all three.
+
+Outside the two equalities the strict region is correct by
+\eqref{eq:baseline}. On the rest, a constraint with zero residue
+is handled by $B$, and every other missed constraint is an
+eligible contact beyond one of the sampled extremes. Their
+number is at most $2Mw/(T+1)$. The ranks and errors add as
+claimed.
+\end{proof}
+
+\begin{corollary}[Short lists of functionals]\label{cor:short}
+In Proposition~\ref{prop:valued} we may replace $\ell_k(w)$
+by $\ell_k(T)$, changing the absolute constants.
+\end{corollary}
+\begin{proof}
+It suffices to consider $k=\F_q$ and $T<w$.
+For a finite list of $n'$ nonzero denominators the proof of
+Lemma~\ref{lem:desc} gives $\ell_k(T)$ functionals missing
+at most $n'q^{-\ell_k(T)}\le n'/T$ of them in total, by
+expectation. For the baseline and strict part omit those columns
+entirely, charging at most $Mw/T$ entries. One may do this
+after the two samples have been chosen, keeping all sample
+data for use as features. The elimination proof only restricts
+the pattern to the retained columns.
+
+In the constant-weight fits, a rectangle of size $m'$ by $n'$
+in Remark~\ref{rem:oneoffset} loses at most $m'n'/T$ additional
+entries in this way. In Lemma~\ref{lem:desc} apply the argument
+in each hit row group separately. Since those rows are disjoint
+the extra losses on that rectangle are at most $m'n'/T$.
+In each application of Lemma~\ref{lem:tie} the rectangles on
+which these arguments are used occupy disjoint positions, so
+these extra errors total at most $Mw/T$ per application.
+Ranks have the stated dependence throughout.
+\end{proof}
+
+\paragraph{Consequence for infinite fields.}
+Take $b=0$, $r=2$ and a nonempty class $P\le p_i<2P$ as in
+Section~\ref{sec:general}. Its width is $w\le8P$. Apply
+Proposition~\ref{prop:valued} to $U$ with $T=\lceil\sqrt P\rceil$.
+Every prescribed entry there is constrained. The rank and the
+number of prescribed errors divided by $M$ are both $O(\sqrt P)$.
+Lemma~\ref{lem:pay} restores the original budget at cost
+$O(\sqrt P)$. Off $U$ use Lemma~\ref{lem:local}. Sum over
+$P=1,2,4,\ldots\le N$ and include rows with no exceptions at
+cost at most two. This proves \eqref{eq:two}, with no dependence
+on the infinite field. In the second case of Lemma~\ref{lem:tie}
+each full block is counted once. Counting it at each level of a
+rooted tree would introduce a logarithm.
+
+\section{A uniform bound for every starting rank}\label{sec:reduce}
+
+\begin{theorem}[All fields and ranks]\label{thm:reduced}
+For $2\le r\le N$, with an absolute constant $C$,
+\[
+ G_{k,r}(m,n;0)\le \min\{N,C N^{1-1/r}\}.
+\]
+\end{theorem}
+\begin{proof}
+Put $\theta=1-1/r$. We use the classes $P=1,2,4,\ldots$
+of Section~\ref{sec:general}. The rows with no exceptions cost
+at most $r=O(N^\theta)$, since $r\le N$ and $r^{1/r}\le2$.
+For each nonempty class put
+\[
+ W=\min(4rP,N),\qquad S_*=W^{1/r}.
+\]
+The actual width $w$ of $U$ satisfies $P\le w\le W$.
+Fix a sufficiently large absolute constant $A_*$, in particular
+$A_*\ge\max(2,C_1^8,2C_0)$ in the notation of Section~\ref{sec:general}.
+If $N^{1/r}<A_*$ simply use $X$. For classes with
+$S_*<A_*$ use Lemma~\ref{lem:local} off $U$ and copy $U$,
+at cost $r+W=O(W^\theta)$ since $W=4rP$ here. From now on
+$S_*\ge A_*$.
+
+\paragraph{Rank and errors in each class.}
+Each class admits a fit of rank $O(W^\theta/r)$. The fit either
+meets the budget or makes at most $O(MP/S_*)$ errors on
+prescribed entries. Both constants are absolute.
+
+For finite $k$ with $q\le W^{1/(4r)}$ use the finite-field
+construction of Section~\ref{sec:general} directly on this class,
+including if $P<r$. Its rank is at most
+$(C_1q)^r\le W^{3/8}=O(W^\theta/r)$ since
+$W\ge A_*^r$. It meets the budget. Otherwise
+$\ell_k(w)=O(r)$, including infinite fields.
+
+Set $H=S_*/A_*\ge1$ and $T=\lceil wH/P\rceil=O(rH)$.
+When $r=2$ apply Proposition~\ref{prop:valued} directly with
+$b=0$ and this $T$. The number of prescribed errors is
+$O(MP/H)$ and the rank cost on $U$ is $O(H)$.
+
+For $r\ge3$ apply Lemma~\ref{lem:sampled} on $U$ with
+$\mathcal T=k$, $b=r-2$ and the above $H$.
+Fit discarded rows as in Section~\ref{sec:general}. If the
+selected minor has size below $b$, use \eqref{eq:decode}
+and a functional as before. For a selected pair $(I,B)$ of
+size $b$, let $Y_B$ be the $r$-by-$b$ matrix of its columns and put
+\[
+ c_j=(Y_B[I,:])^{-1}y_j[I],\qquad z_j=y_j-Y_Bc_j .
+\]
+By Cramer's rule $c_j$ is integral for every good sample
+occurrence in that row, since the minor was chosen among
+\emph{all} order-$b$ minors of its good sample. Hence this
+holds for every $y_j\in\Lambda_i$. The test $c_j\in\V^b$ is
+independent of the row in this group. Ignore columns failing
+the test, as any prescribed entries there are already charged
+to $E$ in \eqref{eq:charge}. On the other columns
+\[
+ x_i y_j=(x_iY_B)c_j+x_i z_j,\qquad z_j[I]=0.
+\]
+The first term is integral, with residue $\xi_i\bar c_j$, where
+$\xi_i=(g_{i\ell})_{\ell\in B}\in k^{1\times b}$. The second
+term has matrix rank at most two, and is integral at every
+prescribed position on these columns. Its residue need not
+belong to $k$, but the sum of the two residues is $X_{ij}$.
+
+Apply Proposition~\ref{prop:valued} in each group on its passing
+columns with this $T$ and the offset $\xi_i\bar c_j$. Empty
+rectangles can be skipped. Summing over the disjoint row groups
+gives $O(Mw/T)=O(MP/H)$ new errors. Adding the errors in
+\eqref{eq:charge} still gives $O(MP/S_*)$. The use of the offset
+matters because only the sum of the two residues is known to lie
+in the base field.
+
+For all $r\ge2$ the rank per group is $O(r^3 H)$, also for a
+smaller minor, and there are at most $(C_0H)^{r-2}$ groups
+(one group for $r=2$). Including discarded rows and the fit
+off $U$, the total is at most
+\[
+ 2r+O\big(r^3 H(C_0 H)^{r-2}\big)=O(W^\theta/r).
+\]
+Indeed $W^\theta=S_*^{r-1}$,
+$r^4(C_0/A_*)^{r-2}$ is bounded, and $S_*\ge A_*\ge2$.
+This proves the claim.
+
+\paragraph{Recovering the budget.}
+For classes with $W<N$ apply Lemma~\ref{lem:pay} separately
+when needed. The extra rank is $O(1+w/S_*)=O(W^\theta)$.
+All costs for $W<N$ sum to $O(N^\theta)$ by geometric growth
+with $\theta\ge1/2$.
+
+There are at most $1+\lfloor\log_2(4r)\rfloor$ classes with
+$W=N$, so their ranks before recovery sum to $O(N^\theta)$.
+Exclude classes already fitted within budget. On the remaining
+rows let $B_*$ be the total number of exceptional positions.
+The total number of prescribed errors is at most
+$C' B_*/N^{1/r}$, since each class has at least $MP$
+exceptional positions. Copy the same
+$\min\{N,\lceil C' N^\theta\rceil\}$ columns of $X$ on these
+rows, selecting the columns richest in exceptional positions
+across the entire collection. If all columns are copied we are
+done. Otherwise averaging guarantees at least $C' B_*/N^{1/r}$
+agreements inside the editable set. This pays for all the
+prescribed errors at rank cost $O(N^\theta)$ just once. The
+operation uses the total budget allowed in \eqref{eq:gr}.
+\end{proof}
+
+\begin{corollary}[Ranges of sharpness]\label{cor:ranges}
+For every fixed $\delta>0$ and $N\ge2$, the estimate
+$G_{k,2}(m,n;0)\asymp_\delta\sqrt N$ also holds over finite
+fields of order $q\ge N^{1/2+\delta}$. For square inputs of
+order $N\ge4$, the infinite-field and these large-field estimates
+are unchanged on restriction to symmetric inputs with zero diagonal.
+For every field, if $2\le r=o(\log N)$, then
+$G_{k,r}(m,n;0)=o(N)$ uniformly in the field.
+\end{corollary}
+\begin{proof}
+For the large-field lower bound apply Theorem~\ref{thm:main}
+and monotonicity in the starting rank. In its notation
+$N\le q^2 B$ and
+$\log(e q^2 B/N)\ge 1+(2-1/(1/2+\delta))\log q$.
+For symmetric inputs use Corollary~\ref{cor:graph}.
+The final statement follows from
+$N^{1-1/r}/N=\exp(-(\log N)/r)$.
+\end{proof}
+
+\begin{theorem}[Dependence on extra edits]\label{thm:extra}
+Let $2\le r\le N$, $0<\eps\le1$, $Q_*=1/\eps$, and
+$\theta=1-1/r$. For all fields,
+\[
+ G_{k,r}(m,n;\eps)\le
+ \begin{cases}
+ C N^\theta,&N\le Q_*^r,\\
+ C^r Q_*^{r-1}\log(eN/Q_*^r),&N>Q_*^r .
+ \end{cases}
+\]
+Consequently over every infinite field, uniformly in $\eps\ge0$
+and $N\ge2$,
+\[
+ G_{k,2}(m,n;\eps)\asymp
+ \begin{cases}
+ \sqrt N,&0\le\eps\le N^{-1/2},\\
+ \eps^{-1}\log(eN\eps^2),&N^{-1/2}<\eps\le1,\\
+ 1+\log N/\log(1+\eps),&\eps>1 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The first range follows from Theorem~\ref{thm:reduced}.
+For $N>Q_*^r$ use the same dyadic classes.
+For $P\le Q_*^r$, the proof of Theorem~\ref{thm:reduced}
+gives cost $O(W^\theta)$ per class at the original budget.
+Indeed one may recover even a class with $W=N$ separately
+at that cost, and for small $W^{1/r}$ one copies the exceptional
+columns at cost at most $W$, plus $r$ off those columns.
+Here $W\le4rP$ and $r\le N$, so $r=O(W^\theta)$.
+The sum over these $P$, including rows with no exceptions, is
+$O(rQ_*^{r-1})$ by the geometric series.
+
+For $P>Q_*^r$ take $H=C_3 Q_*$ for a sufficiently large
+absolute constant and $T=\lceil wH/P\rceil$.
+If $k=\F_q$ and $q\le\sqrt{Q_*}$ then the direct class bound
+$(C_1q)^r$ is at most $C_1^r Q_*^{r-1}$. In all other cases
+$\ell_k(T)=O(1+\log(er))$, since $T\le 1+4r C_3 Q_*$
+and, in the finite case, $q\ge2$ and $Q_*<q^2$.
+Run the same reduction as in Theorem~\ref{thm:reduced} with
+these $H,T$, using Corollary~\ref{cor:short}. The number of
+prescribed errors is at most $C_4 MP/H$ for an absolute $C_4$
+independent of $C_3$. Choose $C_3\ge C_4$. This is covered by
+the extra allowance on the class. The rank cost is at most
+$2r+O(r^3 H(C_0H)^{r-2})\le C^r Q_*^{r-1}$.
+There are $O(\log(eN/Q_*^r))$ such classes. Summing the
+inequalities on errors uses the total unrounded allowance,
+which entails its floor since errors are integral.
+
+At $r=2$ combine the upper bounds with \eqref{eq:two} and
+Proposition~\ref{prop:largeall}. For the lower bounds use
+$G_{k,2}\ge G_k$ and Theorem~\ref{thm:main}. The constants
+for the fixed rank two are absolute.
+\end{proof}
+
+\section{An exact shift of both rigidity profiles}\label{sec:shift}
+
+We use an identity for matrices enlarged by all-ones blocks to
+attain the rank-two lower bound on inputs with a substantial
+gap between their first two border budgets. Denote by $J_{m,n}$
+the all-ones matrix and set
+\[
+ \mathcal P_d(Y)=Y\oplus (I_d\otimes J_{m,n})
+ \qquad (Y\in k^{m\times n},\ d\ge1).
+\]
+
+\begin{theorem}[Shift of the target rank]\label{thm:shift}
+For every field $k$, every $d\ge1$ and every integer $a\ge0$,
+\[
+ R_{\mathcal P_d(Y)}^k(d+a)=R_Y^k(a),
+ \qquad
+ \br_{\mathcal P_d(Y)}(d+a)=\br_Y(a).
+\]
+Below rank $d$ both costs are at least $mn$.
+\end{theorem}
+\begin{proof}
+Write $X=\mathcal P_d(Y)$. Extending an approximant by the
+unchanged added blocks gives the upper bounds, also for the
+closure by continuity of this affine embedding.
+
+For the reverse inequalities suppose a support $S$ attains
+rank at most $d+a$, ordinarily or in the closure. We need
+only consider $|S|<mn$ since zeroing all of $Y$ costs at most
+$mn$. Let $s$ be the number of editable positions inside $Y$,
+$f$ their number in the submatrix on all added rows and all
+added columns, and $g$ their number on the two cross rectangles.
+Write $e=f+g$.
+
+Choose independently a uniform row and a uniform column in each
+added diagonal block. Their $d$-square is an identity in $X$.
+Every position in the added submatrix has probability $1/(mn)$
+of selection, including off-diagonal blocks. With probability
+at least $1-f/(mn)>0$ this square avoids $S$. Call this event
+clean. Discard from $Y$ any row meeting $S$ in a chosen added
+column, and any column meeting $S$ in a chosen added row.
+The expected number of positions of $Y$ discarded is at most
+$g$. Indeed, an edited cross position on an original row causes
+a loss of at most $n$ with probability $1/n$, with the analogous
+calculation for an original column. Conditional on a clean
+square, the expected loss is at most
+\[
+ \frac{g}{1-f/(mn)}\le e,
+\]
+since $g=e-f$ and $e\le mn$. Fix a clean choice losing at most
+$e$ positions.
+
+Restrict to the surviving original rows and columns and the
+chosen added ones. The editable positions are confined to the
+surviving part of $Y$, and the off-diagonal rectangles are zero
+in $X$. In the ordinary case the identity contributes $d$ rank,
+leaving rank at most $a$ on the surviving part. For the closure
+case take a valuation witness as in Lemma~\ref{lem:extract}.
+Its low-rank term on the chosen square reduces to $I_d$ and has
+integral inverse. Both cross rectangles of the low-rank term
+reduce to zero. The Schur complement has rank at most $a$ and
+agrees after reduction with $Y$ at all surviving prescribed
+positions. Extend this complement by zeros on the discarded
+rows and columns. It gives a closure witness with at most
+$s+e$ editable positions. Explicitly, correct the editable
+positions over $L$ to their target values and reduce. Every
+polynomial vanishing on the rank-plus-support model vanishes
+on this corrected sum over $L$ by the factor parametrization,
+and hence vanishes at its reduction. Ordinary completion uses
+the same zero extension. Finally the clean identity minor alone
+excludes any rank below $d$ with fewer than $mn$ edits, including
+in the closure.
+\end{proof}
+
+\begin{corollary}[A strict budget gap at the square-root scale]
+\label{cor:strictgap}
+Over every infinite field and for every sufficiently large $N$
+there are $N$-square matrices $X$ with
+\[
+ \br_X(1)-\br_X(2)\ge cN^{3/2},
+ \qquad
+ \min\{a:R_X^k(a)\le\br_X(2)\}\ge c\sqrt N .
+\]
+In addition $\br_X(2)$ can be taken of order $N^2$.
+\end{corollary}
+\begin{proof}
+Set $n=\lfloor N/2\rfloor$ and take the infinite-field equal-class
+construction of Section~4.1 on an $n$-square at $\eps=0$.
+It uses $L=\lfloor\sqrt n/64\rfloor$ levels of size
+$b=\lfloor n/L\rfloor$, and $s_0=\binom L2 b^2$ upper
+positions. In the avoidance argument require also that all upper
+values are nonzero, by multiplying the avoiding polynomial by
+their coordinate product. The resulting $Y$ has
+$|\supp Y|=s_0+Lb^2$, $\br_Y(1)\le s_0$, and every matrix
+within $s_0$ edits has rank greater than $\lfloor L/4\rfloor$.
+One can also require every two-by-two minor wholly within a
+single strictly upper block to be nonzero, by the same finite
+product argument. Disjoint two-by-two submatrices in these blocks
+then force at least $\binom L2\lfloor b/2\rfloor^2$ edits even
+in the rank-one closure.
+
+Apply Theorem~\ref{thm:shift} with $d=1$ and pad with zeros if
+necessary. Zero padding does not affect either profile, by
+restriction and zero extension. The gap is at least $Lb^2$
+and the rank lower bound follows from the ordinary identity.
+\end{proof}
+
+\section{Open questions}
+
+At rank two over infinite fields the upper and lower bounds
+match up to absolute constants, including on examples with a
+gap of order at least $N^{3/2}$ between the first two border
+budgets (Section~\ref{sec:shift}). Over finite fields the joint
+dependence on field size and extra budget at rank two remains
+open. A fixed finite alphabet gives logarithmic growth for every
+fixed starting rank. The optimal dependence on that rank in
+\eqref{eq:alphabet} is unknown.
+For unrestricted inputs over infinite fields at $r\ge3$ we obtain
+\[
+ c\max\{\sqrt N,r\log(eN/r)\}
+ \le G_{k,r}(m,n;0)\le \min\{N,C N^{1-1/r}\}.
+\]
+Over arbitrary infinite fields the optimal exponent for each
+fixed $r\ge3$ remains open. In a companion paper
+\cite[Theorems 1.1 and 17.1]{Descent} we obtain the exponent
+$1/2$ at rank three over algebraically closed and real closed
+fields. Over every characteristic-zero field we improve the upper
+exponent $1-1/r$ by a positive amount depending on $r$.
+The column elimination in Lemma~\ref{lem:elim} uses an ordering available
+for a single difference of two projective coordinates. The
+reduction in Section~\ref{sec:reduce} pays for the other $r-2$
+directions by enumerating selected minors.
+
+\paragraph{AI use.}
+We used AI models to help develop parts of the theory and to check the arguments.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{AL} J. Alman and J. Liang.
+\href{https://arxiv.org/abs/2502.19580}{Low rank matrix rigidity: tight lower bounds and hardness amplification}.
+arXiv:2502.19580.
+\bibitem{PTAS} F. Ban, V. Bhattiprolu, K. Bringmann, P. Kolev,
+E. Lee and D. P. Woodruff.
+\href{https://arxiv.org/abs/1807.06101}{A PTAS for $\ell_p$-low rank approximation}.
+arXiv:1807.06101.
+\bibitem{Bern} D. I. Bernstein.
+\href{https://arxiv.org/abs/1612.06797}{Completion of tree metrics and rank-2 matrices}.
+arXiv:1612.06797.
+\bibitem{BBS} D. I. Bernstein, G. Blekherman and R. Sinn.
+\href{https://arxiv.org/abs/1802.09513}{Typical and generic ranks in matrix completion}.
+arXiv:1802.09513.
+\bibitem{BDGGL} J. Brakensiek, M. Dhar, J. Gao, S. Gopi and M. Larson.
+\href{https://arxiv.org/abs/2405.00778}{Rigidity matroids and linear algebraic
+matroids with applications to matrix completion and tensor codes}.
+arXiv:2405.00778v2 (2026).
+\bibitem{CGLS} K. L. Clarkson, B. G\"artner, J. Lengler and M. Szedlak.
+\href{https://arxiv.org/abs/1512.04226}{Random sampling with removal}.
+arXiv:1512.04226.
+\bibitem{CS} K. L. Clarkson and P. W. Shor.
+\href{https://page.math.tu-berlin.de/~felsner/Lehre/SemProbMeth/10e-clarkson-shor.pdf}{Applications of random sampling in computational geometry, II}.
+Discrete Comput. Geom. 4 (1989), 387--421.
+\bibitem{Dev} M. Develin.
+\href{https://arxiv.org/abs/math/0401224}{The moduli space of $n$ tropically collinear points in $\mathbb R^d$}.
+arXiv:math/0401224.
+\bibitem{GHIL} F. Gesmundo, J. D. Hauenstein, C. Ikenmeyer and J. M. Landsberg.
+\href{https://arxiv.org/abs/1310.1362}{Complexity of linear circuits and geometry}.
+arXiv:1310.1362, Section 1.3.
+\bibitem{HHW} D. Hadwin, K. J. Harrison and J. A. Ward.
+\href{https://doi.org/10.2307/4098253}{Rank-one completions of partial
+matrices and completely rank-nonincreasing linear functionals}.
+Proc. Amer. Math. Soc. 134 (2006), 2169--2178.
+\bibitem{HK} S. Hanneke and A. Kontorovich.
+\href{https://arxiv.org/abs/2011.04586}{Stable sample compression schemes:
+new applications and an optimal SVM margin bound}.
+arXiv:2011.04586.
+\bibitem{KKKR} T. Kahle, K. Kubjas, M. Kummer and Z. Rosen.
+\href{https://arxiv.org/abs/1605.01678}{The geometry of rank-one tensor completion}.
+arXiv:1605.01678, Section 2.
+\bibitem{KLPS} A. Kumar, S. V. Lokam, V. M. Patankar and J. Sarma M. N.
+\href{https://arxiv.org/abs/0910.5301}{Using elimination theory to construct rigid matrices}.
+arXiv:0910.5301.
+\bibitem{Chordal} Y. Shitov.
+\href{https://doi.org/10.13140/RG.2.2.21185.47206}{Chordal bipartite graphs are rank determined}.
+Preprint, December 2024.
+\bibitem{Shitov} Y. Shitov.
+\href{https://doi.org/10.2140/tunis.2024.6.543}{Triangular ranks do not
+bound minimum ranks in matrix completion}.
+Tunisian J. Math. 6 (2024), 543--548.
+\bibitem{Stacks} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/00I8}{Valuation rings}.
+Lemma 10.50.2.
+\bibitem{TTV} J. Tanner, A. Thompson and S. Vary.
+\href{https://arxiv.org/abs/1811.05919}{Matrix rigidity and the ill-posedness of Robust PCA and matrix completion}.
+arXiv:1811.05919v2 (2019).
+\bibitem{Val} L. G. Valiant.
+\href{https://doi.org/10.1007/3-540-08353-7_135}{Graph-theoretic arguments in low-level complexity}.
+In \emph{Mathematical Foundations of Computer Science 1977},
+LNCS 53, Springer, 1977, pp.~162--176.
+\bibitem{Descent} H. Zhou and J. Li.
+\emph{Border rigidity and descent over subfields}.
+Manuscript (2026).
+\end{thebibliography}
+\end{document}

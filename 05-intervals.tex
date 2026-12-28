@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.05in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true,
+  pdfauthor={Hanchao Zhou and Jialei Li},
+  pdftitle={Rational realizations of interval matrices. A four-entry obstruction and a sharp matching threshold}]{hyperref}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}{\mathfrak n}
+\newcommand{\br}{\underline R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cD}{\mathcal D}
+\setlength{\parskip}{2pt plus 1pt}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\title{\Large\bfseries Rational realizations of interval matrices\\[4pt]
+{\large A four-entry obstruction and a sharp matching threshold}}
+\author{Hanchao Zhou\\[2pt]
+  \href{mailto:zhouhanchao6@gmail.com}{\small\texttt{zhouhanchao6@gmail.com}}
+  \and Jialei Li\\[2pt]
+  \href{mailto:gayly1421@gmail.com}{\small\texttt{gayly1421@gmail.com}}}
+\date{\normalsize 28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a $p$-by-$q$ matrix of closed intervals with rational
+endpoints, where $p\ge q$ and singleton intervals are allowed,
+we ask whether every real realization of rank $r$ can be
+approximated by rational realizations of the same rank. At
+$r=0,1,q-1,q$ this holds for every pattern of variable entries.
+At the remaining ranks, a pattern guarantees this property for
+every choice of intervals if and only if its matching number is at most three.
+The proof of sufficiency reduces the case of two rows and one
+column to a single bilinear equation. A four-by-four box with
+four variable entries shows necessity and gives a counterexample
+to the rank-two and corank-two assertions of Theorem 5 in
+arXiv:1911.05762v3.
+\end{abstract}
+
+\section{The matching criterion and a four-entry obstruction}
+
+Let $p\ge q\ge1$, $0\le r\le q$, and let $S$ be a set of
+positions of a $p$-by-$q$ array. A box supported in $S$ assigns
+to each position a bounded closed real interval with rational
+endpoints, with singletons required off $S$ and allowed
+everywhere. A realization chooses a number from each interval.
+The matching number $\nu(S)$ is the largest size of a collection
+of positions of $S$ in distinct rows and distinct columns.
+
+\begin{theorem}\label{thm:int}
+The following statements are equivalent.
+\begin{enumerate}
+\item Every box supported in $S$ containing a real matrix of
+rank $r$ contains a rational matrix of rank $r$.
+\item In every such box, the rational realizations of rank $r$
+are dense in the real realizations of rank $r$.
+\item Either $r\in\{0,1,q-1,q\}$ or $\nu(S)\le3$.
+\end{enumerate}
+\end{theorem}
+
+A box can be shrunk around any real realization, with rational
+endpoints, while still containing that realization. Thus the
+existence statement implies density. We prove density directly.
+Rank one and existence of a rank-deficient realization were
+studied in \cite{R1}. Theorem 5 of \cite{R2} asserts in
+particular rational realizability in ranks two and $q-2$.
+The example below uses singleton intervals, which the cited
+arXiv version allows. Its four variable entries form the
+missing-diagonal pattern up to permutation, and its quadratic
+completion equations are related to those in
+\cite[Example 3.1]{BBS}.
+
+\begin{proposition}\label{prop:box}
+The box $B$ has real minimum rank two and rational minimum
+rank three, where
+\[
+ B=\begin{pmatrix}
+  1&0&1&w\\
+  -1&1&z&1\\
+  x&1&0&2\\
+  1&y&-1&1
+ \end{pmatrix},\qquad
+ \begin{array}{cc}
+ x\in[3,4],&y\in[0,1],\\
+ z\in[-5,-4],&w\in[0,1].
+ \end{array}
+\]
+Every displayed constant denotes a singleton interval.
+\end{proposition}
+\begin{proof}
+The leading $2\times2$ block has determinant one and inverse
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$.
+The Schur complement vanishes precisely when
+\[
+ 1+x+z=0,\quad (x+1)w=1,\quad y(1+z)=-2,\quad
+ w+(w+1)y=1 .
+\]
+These equations give $z=-1-x$, $y=2/x$, $w=1/(x+1)$ and
+$x^2-2x-4=0$. The latter equation has no rational root. Taking
+$x=1+\sqrt5$ gives a realization strictly inside all four
+varying intervals.
+At $x=3$, $z=-4$, $y=2/3$, $w=1/5$, only the second equation
+fails. The Schur complement then has rank one.
+\end{proof}
+
+If $2\le r\le q-2$ and $S$ contains a matching of size four,
+place the example on those four rows and columns, with the
+variables at the matched positions. Put a fixed identity of
+order $r-2$ on disjoint rows and columns and set all remaining
+entries to zero. Since $r+2\le q$, these blocks fit. The
+resulting box has real minimum rank $r$ and rational minimum
+rank $r+1$. In particular the $5\times5$ box $B\oplus[1]$
+gives the rank-three example for a fixed box. An asymptotic
+lower bound for freely chosen edit positions would require
+an additional argument.
+
+\section{Rational approximation on affine row spaces}
+
+Fix every entry of the chosen realization that lies at an
+endpoint. These entries are rational. The others lie in open
+intervals, so sufficiently close approximations that respect the
+fixed entries stay in the box. The rows, or the columns, now
+range independently in affine spaces defined by rational linear
+equations, subject to the open constraints. Gaussian elimination
+gives dense rational points in every nonempty rational affine
+space. Sufficiently close approximations also keep any given
+nonzero minor nonzero.
+
+\begin{lemma}\label{lem:rows}
+Let $m$ row vectors vary independently in rational affine spaces.
+Any real tuple of rank $d\in\{0,1,m-1,m\}$ can be approximated
+by rational tuples of rank $d$. This also holds for the rank
+of their images under one rational linear map.
+\end{lemma}
+\begin{proof}
+A rational linear map restricted to a rational affine space
+has a rational affine section onto its image. The difference
+between a row and the section at its image lies in a rational
+kernel and can be approximated independently. We may therefore
+work with the images. Rank zero gives linear equations, and
+full row rank is an open condition.
+
+In rank one keep zero rows zero. Choose a common nonzero
+direction $v$, writing each other row $u_i$ as $v/t_i$ with
+$t_i\ne0$. If the row condition is $A_i u_i=b_i$ in vector
+notation, solve the rational linear system
+$A_i v=t_i b_i$ simultaneously. Approximate the given solution,
+keeping $v$ and the $t_i$ nonzero, then divide.
+
+In rank $m-1$, choose a nonzero dependence $\sum_i c_i u_i=0$
+and keep its support fixed. For $c_i\ne0$ introduce
+$U_i=c_i u_i$. The equations
+\[
+             A_i U_i=c_i b_i,\qquad \sum_{i:c_i\ne0} U_i=0
+\]
+are linear in the new variables including the coefficients.
+Approximate by a rational solution with the same support, then
+divide by the $c_i$ on that support. Approximate the other rows
+independently. A nonzero minor preserves the lower rank bound.
+\end{proof}
+
+Applying Lemma~\ref{lem:rows} to columns gives the four universal
+ranks of Theorem~\ref{thm:int}. If all variable entries lie on
+at most three rows, project these rows to the quotient by the
+span of the fixed rows. The total rank is the rank of the fixed
+rows plus the projected rank. For at most three vectors the
+lemma covers every possible rank. The same argument applies
+to at most three columns by transposition.
+
+\section{Two rows and one column}
+
+\begin{lemma}\label{lem:bilin}
+On a product of two rational affine spaces the real zeros
+of a rational polynomial affine-linear in each block separately
+are approximable by rational zeros.
+\end{lemma}
+\begin{proof}
+Choose rational affine coordinates in both blocks. At a zero
+with a nonzero partial derivative, solve for the corresponding
+coordinate and approximate the others by rationals. At a
+singular zero all partial derivatives vanish. If the mixed
+coefficient matrix vanishes, the polynomial is identically zero.
+Otherwise, hold the second block fixed and perturb the first.
+The value stays zero because the polynomial in the first block
+is constant there. A suitable perturbation makes a derivative
+in the second block nonzero. Apply the nonsingular case to
+these arbitrarily close zeros.
+\end{proof}
+
+Suppose the variables are covered by two rows and one column.
+We may work in the remaining range $2\le r\le q-2$.
+Write a realization as
+\[
+                       \begin{pmatrix} A&y\\ U&z\end{pmatrix},
+\]
+where $A$ is rational and fixed and $U$ has two rows. After
+an invertible rational change of the first $q-1$ columns write
+$A=(A_0,0)$ with $A_0$ of full column rank $e$. Write the
+transformed $U=(F,D)$. The row triples $(F_i,D_i,z_i)$ range
+in independent rational affine spaces. The inverse column
+change recovers the original entries and their open constraints.
+The last column above the two rows varies independently.
+
+The first $q-1$ columns have rank $e+d$ with $d=\rk D$.
+If the last column increases rank, apply Lemma~\ref{lem:rows}
+to the two rows projected onto their $D$ coordinates, preserving
+$d$. Approximate the column above these two rows independently.
+A nonzero minor preserves the rank increase. If the last column
+is in the span of the first $q-1$ columns, then
+\[
+               y=A_0 f,\qquad z-F f\in\operatorname{col}D .
+\]
+The prescribed conditions on $y$ constrain $f$ to a rational
+affine space. If $d=2$, then $\operatorname{col}D$ is the whole
+two-dimensional space, so the condition on $z-F f$ holds
+automatically and approximation in the affine spaces suffices.
+
+If $d=1$, choose a nonzero left kernel vector $c=(c_1,c_2)$
+of $D$, keeping its support. For each nonzero $c_i$ multiply
+the entire triple $(F_i,D_i,z_i)$ by $c_i$ as in
+Lemma~\ref{lem:rows}. The conditions on the scaled triples and
+$\sum c_i D_i=0$ are rational linear equations. The remaining
+condition is
+\[
+                   \sum c_i z_i-\Big(\sum c_i F_i\Big)f=0 .
+\]
+This equation is affine-linear separately in the scaled block
+and in $f$, so Lemma~\ref{lem:bilin} applies. Divide by the
+nonzero $c_i$ and approximate any unused row independently.
+The dependence and a nonzero entry preserve rank one for $D$.
+
+If $d=0$, impose $D=0$. Use independent rational affine
+coordinates $u_i$ on the remaining spaces for $(F_i,z_i)$.
+The two equations take the form
+\[
+              b_i(f)+a_i(f)u_i=0\quad(i=1,2)
+\]
+with rational affine-linear coefficients in $f$. When
+$a_i(f)$ vanishes at the given solution impose $a_i(f)=0$
+and $b_i(f)=0$ as extra linear equations on $f$. Choose a
+nearby rational $f$ meeting all these conditions. For each
+other row solve for one coordinate whose coefficient remains
+nonzero, approximating the free coordinates by rationals.
+The row variables are disjoint, so the two choices are
+compatible.
+
+The bipartite matching and vertex cover theorem gives a cover
+of $S$ by at most three rows and columns when $\nu(S)\le3$.
+Indeed, start from the unmatched rows of a maximum matching
+and follow alternating paths along unmatched edges from rows
+and matched edges from columns. An unmatched column would give
+an augmenting path, so every reached column is matched. The
+unreached rows and reached columns cover every edge and contain
+exactly one endpoint of each matching edge. Every selected
+vertex is matched. The row-only case, the two-row and one-column
+case, and their transposes cover all possibilities and prove
+Theorem~\ref{thm:int}.\hfill$\square$
+
+\paragraph{AI use.}
+We used AI models to help develop parts of the theory and to check the arguments.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BBS} D. I. Bernstein, G. Blekherman and R. Sinn.
+\href{https://arxiv.org/abs/1802.09513}{Typical and generic ranks
+in matrix completion}. Example 3.1.
+\bibitem{R1} E. Rubei. \href{https://arxiv.org/abs/1812.07386}{Generalization of real
+interval matrices to other fields}. arXiv:1812.07386.
+\bibitem{R2} E. Rubei. \href{https://arxiv.org/abs/1911.05762v3}{Interval matrices:
+realization of ranks by rational matrices}. arXiv:1911.05762v3,
+1 December 2024, Theorem 5.
+\end{thebibliography}
+\end{document}

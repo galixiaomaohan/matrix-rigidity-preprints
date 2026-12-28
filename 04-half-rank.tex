@@ -1,0 +1,999 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.05in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered=true,
+  pdfauthor={Hanchao Zhou and Jialei Li},
+  pdftitle={The half-rank threshold for border rigidity of character tables and symmetric circulants}]{hyperref}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{main}[theorem]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\fl}{\mathfrak n}
+\newcommand{\br}{\underline R}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\setlength{\parskip}{2pt plus 1pt}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\title{\Large\bfseries The half-rank threshold for border rigidity\\[3pt]
+of character tables and symmetric circulants}
+\author{Hanchao Zhou\\[2pt]
+  \href{mailto:zhouhanchao6@gmail.com}{\small\texttt{zhouhanchao6@gmail.com}}
+  \and Jialei Li\\[2pt]
+  \href{mailto:gayly1421@gmail.com}{\small\texttt{gayly1421@gmail.com}}}
+\date{\normalsize 28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be the full character table of a finite abelian group of
+order $M$, with $M$ invertible in the coefficient field. At any fixed
+rank fraction $0<\rho<1/2$, its border rigidity is at least
+$M2^{\Omega_\rho(\sqrt{\log M})}$. At rank $\lfloor M/2\rfloor$ it is
+at most $2M-1$, with at most two edited positions per row and column,
+including in characteristic two. We quantify the lower bound for rank
+fractions approaching $1/2$ and for direct sums whose edits may couple
+different blocks. The proof uses a valuation ring to replace the
+low-rank term in a degeneration by a product with sparse outer
+factors. Bounds on a tensor invariant called price then apply
+to the sum before specialization.
+
+For each fixed prime $p$ we construct strongly explicit symmetric
+circulants over $\F_p$ of every sufficiently large order, with the
+same lower bound in characteristic $p$ and a uniform estimate in
+the near-linear rank range. For infinitely many orders $N$, we give a strongly
+explicit correction over $\F_p$ that attains rank
+$N/2-\Theta_p(N/\log N)$ with polylogarithmically many edits per row
+and column.
+\end{abstract}
+
+\section{Introduction}
+
+Write $\log=\log_2$. Over a field $k$, let $R_X^k(r)$ be the minimum
+number of entries of $X$ one must change over $k$ to reach rank at most
+$\lfloor r\rfloor$. In the full matrix space over $K=\bar k$ put
+\[
+ \calZ_{r,s}=\overline{\{A+E:\ \rk A\le r,\ |\supp E|\le s\}}^{\,\mathrm{Zar}},
+ \qquad \br_X(r)=\min\{s:X\in\calZ_{r,s}\}.
+\]
+Thus $\br_X(r)\le R_X^k(r)$. We allow the edits anywhere in the
+matrix and allow arbitrary approximants of the specified rank.
+
+\begin{main}[Character tables]\label{thm:fourier}
+Let $F$ be the full character table over $K$ of a finite abelian group
+of order $M$ with $M\ne0$ in $K$. Put $U=F^{\oplus J}$, $H=JM$.
+Fix $0<\rho<1/2$ and let
+$\eta_\rho=(1-2\rho)/(128\log(16/(1-2\rho)))$.
+For $M\to\infty$ and $1\le J\le M^{\eta_\rho}$,
+\[
+ \br_U(\rho H)\ \ge\ H2^{\Omega_\rho(\sqrt{\log H})}.
+\]
+For every $J$ and $M$, including in characteristic two,
+\[
+ \lceil H/2\rceil\le\br_U(\lfloor H/2\rfloor)\le H+M-1 .
+\]
+The witnessing support uses at most two positions per row and column.
+The upper bound holds for ordinary rigidity over $K$ if
+$\operatorname{char}K\ne2$ or $J$ is even. For even $J$ at most
+$H$ edits suffice over any field of definition of $F$.
+\end{main}
+
+Theorem~\ref{thm:gap} extends the lower bound to ranks within
+a sublinear distance of half rank under explicit conditions on
+the rank deficit and the number of blocks. The precise location
+of the transition in this range remains open.
+
+\begin{main}[Cyclic kernels]\label{thm:cyclic}
+Fix a prime $p$. There is one family of zero-diagonal symmetric
+circulants $C_N$ over $\F_p$, for all sufficiently large integers $N$,
+whose entries are deterministically computable in $\poly_p(\log N)$ bit
+operations. Put $n=\log N$. The following estimates hold in every field
+of characteristic $p$.
+\begin{enumerate}
+\item For $0<\eps=\eps(N)\le1$ satisfying
+$\eps\sqrt n/(\log n)^{3/2}\to\infty$,
+\begin{equation}\label{eq:gap}
+ \br_{C_N}((1-\eps)N/2)
+ \ \ge\ N\,2^{\,c\eps\sqrt{n/\log(16/\eps)}}
+\end{equation}
+with an absolute $c>0$. In particular the bound is
+$N2^{\Omega_\rho(\sqrt n)}$ at every fixed rank fraction $\rho<1/2$.
+\item Uniformly for $1\le r\le N2^{-10}$, writing $t=n-\log r$,
+\begin{equation}\label{eq:circle}
+ \br_{C_N}(r)\ \ge\ N\,2^{\sqrt{t(2n-t)}-O_p(\sqrt n)}.
+\end{equation}
+\item For infinitely many even $N$,
+there is a matrix $E_N$ over $\F_p$ with
+\[
+ \rk(C_N+E_N)=N/2-\Theta_p(N/\log N).
+\]
+Each row and column of $E_N$ has at most $(\log N)^{O_p(1)}$ nonzeros.
+Its entries are computable in deterministic
+$\poly_p(\log N)$ bit operations.
+\end{enumerate}
+\end{main}
+
+If $t\to\infty$ with $t=o(n)$, the exponent of $2$ in
+\eqref{eq:circle} is at least $(\sqrt2-o(1))\sqrt{nt}$, even
+when $t$ grows arbitrarily slowly.
+For fixed $0<\alpha<1$ the estimate at $r=N^\alpha$ is
+$N^{1+\sqrt{1-\alpha^2}-O_p(1/\sqrt n)}$.
+Outside the special sequence we use a kernel supported on a short
+interval of cyclic differences. In characteristic two the matrices
+are adjacency matrices of simple undirected circulant graphs.
+The estimates concern rigidity for the constructed kernels.
+
+\subsection{Relation to earlier work}
+
+The definition via Zariski closure comes from the geometric theory of
+rigidity \cite{GHIL}. We use the spectral plane and the exact price
+of a character table \cite[Theorems 2.1--2.2]{FFT}. The robust circuit
+theorem in the same work applies in Zariski closure at a small
+absolute rank fraction, with arbitrarily many blocks
+\cite[Theorem 1.2]{FFT}. Our rigidity theorem reaches every fixed rank
+fraction below half for the range of block counts stated above.
+
+Cao, Qi and Wang (CQW) \cite[Theorem 5.4]{CQW} prove the ordinary
+rigidity bound below half rank for a single character table,
+including a quantitative gap. We use their sparse commutator method,
+factorization estimate, and rank--support interpolation. In the
+border setting, the commutator identity holds after reduction and
+the sparse factors can have poles. Section~\ref{sec:valuation}
+uses the valuation ring to track both effects.
+The diagonal observation of de Wolf \cite[p.~6]{DW}
+explains the half-rank endpoint for symmetric real Hadamard matrices.
+Section~\ref{sec:end} treats general character tables.
+
+Cruz \cite[section on binary Toeplitz and circulant matrices]{Cruz}
+constructs logspace-uniform binary circulants with superlinear
+rigidity at an absolute positive rank fraction. Our construction
+uses chirps \cite{Blue} and coefficient descent and recovers a
+fraction $1-O(1/n)$ of the dimension of the cyclic coefficient ring.
+The candidate list comes from the companion construction \cite{Comp}.
+At a constant rank fraction the lower bound has a subpower excess,
+consistent with Dvir and Liu \cite[Theorem 7.24]{DL}. In \cite{ZL} we use character sums to study classical Paley
+circulants in a different rank range.
+
+\section{Geometric inputs}
+
+For a nonzero $H$-by-$H$ matrix $X$, put $h=\log H$ and let
+$\cP_X(L,W)$ be the price of
+$\sum_{ij}X_{ij}e_i\otimes e_j\otimes e_i\otimes e_j$
+at the corners of a rectangle of height $L>0$ and width $W>0$
+in reading order. Price measures the tensor at a prescribed placement
+of its four factors. We use the following consequences of
+\cite[Theorems 2.1--2.2]{FFT} and
+\cite[Theorem 2.1, Lemmas 2.2 and 5.1]{CQW}.
+The quantity $2^{\cP_X/(L+W)}$, defined to be zero when $X=0$, is
+additive on direct sums and subadditive on ordinary sums. Price
+sublevel sets, with zero included, are Zariski closed, so a uniform
+price bound on a set also holds on its closure.
+
+For $U$ as in Theorem~\ref{thm:fourier}, put $m=\log M$ and $j=\log J$.
+The exact price is
+\begin{equation}\label{eq:price}
+ \cP_U=(L+W)h+(\sqrt{L^2+W^2}-W)m .
+\end{equation}
+For $0\le u\le W$, $0\le v\le L$ the bounds for general matrices are
+\begin{align}
+ \cP_X &\le h(L+\sqrt{L^2+u^2})+(W-u)\log\rk X,\label{eq:rank}\\
+ \cP_X &\le h(L+\sqrt{v^2+W^2})+(L-v)\log(|\supp X|/H).\label{eq:support}
+\end{align}
+For $X=X_1 B X_2^\top$, with at most $b$ columns in each $X_i$ and
+at most $D$ nonzeros per column, we have
+\begin{equation}\label{eq:sparse}
+ \cP_X(w,1)\le Q\log b+2w\log D,\qquad Q=w+\sqrt{1+w^2}.
+\end{equation}
+All inequalities involving a sum below omit a zero summand.
+
+\paragraph{Derivation from the geometric inputs.}
+The following reductions are from \cite{FFT,CQW} and use the spectral
+plane and rectangle theorem \cite{FFT}. A spectral point is additive
+on direct sums,
+multiplicative on tensor products, and monotone under linear
+maps at the individual corners. Taking an ordinary sum is such
+a map from a direct sum. The geometric normalization is half
+the perimeter, $L+W$. A single table has price
+$(L+\sqrt{L^2+W^2})m$, and the direct sum adds $(L+W)j$,
+giving \eqref{eq:price}.
+
+For an arbitrary matrix the same rectangle expression with $h$
+in place of $m$ is an upper bound. Subadditivity in the placement
+variables follows from convexity and positive homogeneity.
+Split the placement as $(L,u)+(0,W-u)$ or as $(v,W)+(L-v,0)$.
+The zero-height price is width times log-rank, and the zero-width
+price is height times log-support, by flattening at the two
+remaining sites. Substitution gives \eqref{eq:rank}
+and \eqref{eq:support}.
+
+For \eqref{eq:sparse} pad the inner matrix to a $b$-square and
+use the tensor of $B\otimes J_D$ with $J_D$ the all-ones square
+(rounding the size bounds down). At both left corners a label
+$(a,t)$ can be replaced by the row of the $t$th nonzero of
+column $a$ of $X_1$. Multiply by its value at the top corner
+only, and send unused labels to zero. The two right corners do
+the same with $X_2$. The output is the tensor of $X$.
+The price of $B$ is at most $Q\log b$ by the rectangle bound,
+and $J_D$ costs at most $2w\log D$ by \eqref{eq:rank} at $u=0$.
+This recovers \cite[Lemma 5.1]{CQW}. The rectangle bound for $B$
+uses only its size.
+
+\section{Sparse factors at a specialization}\label{sec:valuation}
+
+In a degeneration the poles of a low-rank matrix and a sparse error
+may cancel, as in
+\[
+ \begin{pmatrix}1&z^{-1}\\z&1\end{pmatrix}
+ -z^{-1}e_1e_2^\top \ \longrightarrow\ I_2.
+\]
+The first matrix has rank one for $z\ne0$. Editing only the upper right
+entry of $I_2$ cannot lower its rank, even though the support of
+the error is fixed throughout the degeneration.
+
+\begin{lemma}[Mixing]\label{lem:mix}
+Suppose $U$ is as in Theorem~\ref{thm:fourier}. Over any extension
+$\kappa/K$, let $V_0$ be full row rank of size $a\times H$,
+$0<a\le(1-\delta)H/2$, where $0<\delta\le1$ and $H\ge2$.
+There is a constant matrix $T$ over $K$ such that
+$V_0T(\ker V_0)=\kappa^a$. Both $T$ and $S=UTU^{-1}$ are sums of
+at most $\lceil(\ln H)/\delta\rceil$ scalar multiples of monomial
+matrices. The same assertion holds for $U^\top$.
+\end{lemma}
+\begin{proof}
+Following \cite[Lemmas 5.2--5.3]{CQW}, use independent translations
+and character modulations within
+blocks, permutations of the blocks, and independent block scalars
+generated by one nontrivial root of unity of order invertible in $K$.
+These generate a finite monomial group $\Gamma$, also monomial
+after conjugation by $U$. Differences of the block scalars from
+the identity give block projections up to scaling. Character
+orthogonality gives the individual coordinate projections inside
+each block. Transitivity now gives irreducibility even over $\kappa$.
+The dual character table gives the transpose case.
+
+The subspace inequality of Vrana and Zuiddam
+\cite[Lemma 3.6]{VZ} bounds the real average of $\dim(gX\cap Y)$ over
+$g\in\Gamma$ by $\dim X\dim Y/H$. To see this, fix $X$ and subtract
+$\dim X\dim Y/H$ from the average. The resulting function of $Y$
+is supermodular since the sum of two intersections is contained
+in the intersection with the sum. Its maximizers are closed under
+sums, so finite dimensionality gives a largest maximizer. This
+maximizer is invariant and hence either zero or the whole space,
+both of which give zero.
+
+Start at $T=0$. If $V_0T$ has rank $d<a$ on $\ker V_0$, let $X$
+be the kernel of this restriction. Let $L_0$ be $V_0$ followed by
+the quotient by $V_0T(\ker V_0)$.
+Then $\dim X=H-a-d$ and $\rk L_0=a-d$. Apply the average to
+$X,\ker L_0$ to find $g$ with
+\[
+ \rk(L_0g|_X)\ge (H-a-d)(a-d)/H\ge\delta(a-d).
+\]
+In bases reducing the current restriction to an identity block and
+zeros, adjoin to that identity a nonsingular minor of the indicated
+size in the lower right block of the increment. For $T+\lambda g$,
+the coefficient of the lowest possible power of $\lambda$ in this
+minor is nonzero. A scalar in the infinite subfield $K$ avoids its
+finitely many roots. After $\ell$ steps the deficit is at most
+$a\exp(-\ell\delta)$, which is less than one for the stated choice.
+\end{proof}
+
+
+\begin{lemma}[Border extraction]\label{lem:extract}
+Suppose $U\in\calZ_{r,s}$, and $D\ge1$ satisfies
+$r+2s/D\le (1-\delta)H/2$, with $\delta>0$.
+Write $\ell=\lceil(\ln H)/\delta\rceil$. Then $U$ belongs to the
+closure of the set of sums
+\begin{equation}\label{eq:dict}
+ X_1 B X_2^\top+E,\qquad |\supp E|\le s,
+\end{equation}
+where each $X_i$ has at most $(1-\delta)H$ columns with at most
+$2\ell D$ nonzeros per column.
+\end{lemma}
+\begin{proof}
+There are finitely many possible supports, so some fixed support
+already gives a closure containing $U$. Use algebraically independent
+parameters for the two factors of an $H\times r$ by $r\times H$
+product $A$ and for the allowed entries of $E$, with integer parts
+understood.
+Let $L$ be their rational function field over $K$ and let
+$\mathcal B\subset L$ be the $K$-algebra generated by the entries
+of $A+E$. Evaluation at $U$ defines a homomorphism
+$\mathcal B\to K$. Indeed any polynomial relation on the generic
+sum holds everywhere on the image and therefore on its closure.
+Localize $\mathcal B$ at the kernel of this homomorphism and take
+a valuation ring $\V$ of $L$ dominating the resulting local ring
+\cite[Lemma 10.50.2]{Stacks}. Write $\fl$ for its maximal ideal,
+$\kappa$ for its residue field and use a bar for reduction.
+Then $K\subseteq\kappa$ and $A+E=U+O(\fl)$, where $O(\fl)$ denotes
+entrywise membership in $\fl$. Individual summands may have poles.
+
+Move to $A$ every entry of $E$ in rows or columns of weight greater
+than $D$. At most $s/D$ rows and $s/D$ columns are involved, so
+the new rank is at most $r+2s/D$. By pivoting on an entry of
+minimum valuation, all elimination multipliers lie in $\V$, and
+the row and column operations are invertible over $\V$.
+Repeating this procedure diagonalizes the matrix over $L$ with
+changes of basis over $\V$. Drop the diagonal terms in $\fl$,
+which changes the sum only by $O(\fl)$. We obtain
+\[
+ A=X\Lambda V,\qquad
+ X\in\V^{H\times a},\quad V\in\V^{a\times H},\quad
+ \Lambda^{-1}\in\V^{a\times a},
+\]
+where $\Lambda$ is invertible diagonal over $L$,
+$\rk\bar X=\rk\bar V=a\le(1-\delta)H/2$.
+If $a=0$ only the error is needed. Assume $a>0$.
+
+Apply Lemma~\ref{lem:mix} to $\bar V$. The vertical stack of $V$
+and $VT$ has a $2a$-rowed minor which is a unit, hence admits a
+right inverse over $\V$. In particular there is $R$ over $\V$
+with $VR=0$ and $VTR=I_a$. Put
+\[
+ J_0=AT-SA,\qquad
+ J_0R=X\Lambda,\qquad J_0=SE-ET+O(\fl).
+\]
+Here the last identity uses $UT=SU$. Choose a nonzero minor of
+size $\rk J_0\le2a$ of minimum valuation among all such minors.
+With $I$ its column set, Cramer's rule gives
+$J_0=J_0[:,I]C$ for a matrix $C$ over $\V$. Thus
+\[
+ \widehat X=(SE-ET)[:,I] C R=X\Lambda+O(\fl).
+\]
+The selected columns each have at most $2\ell D$ nonzeros.
+Apply the argument to $A^\top=V^\top\Lambda X^\top$ using $U^\top$
+and transpose the result. This gives
+$\widehat Y=\Lambda V+O(\fl)$ with an analogous sparse outer
+row factor. Consequently
+\[
+ A_*=\widehat X\Lambda^{-1}\widehat Y=A+O(\fl).
+\]
+The two linear error terms are of the form $X\,O(\fl)$ and
+$O(\fl)V$. The quadratic term belongs to $O(\fl)$ since
+$\Lambda^{-1}$ has entries in $\V$. The product $A_*$ has the
+outer factors in \eqref{eq:dict}.
+
+Finally, the sum $A_*+E$ has entries in $\V$ reducing to $U$.
+For fixed factor supports the parameterization in \eqref{eq:dict}
+is polynomial. Every polynomial over $K$ vanishing on its $K$-image
+pulls back to a polynomial identity because $K$ is infinite.
+It therefore vanishes on the $L$-valued sum, and reduction gives
+its vanishing at $U$. Closure membership over $K$ follows from
+these polynomial identities.
+\end{proof}
+
+\section{Quantitative lower bound}
+
+\begin{theorem}\label{thm:gap}
+Use $h=\log H$, $m=\log M$, $j=\log J$.
+For $0<\eps\le1$ let $x=\log(16/\eps)$ and $y=\eps\sqrt{m/x}$.
+If
+\[
+ m\ge64x,\qquad j\le \eps m/(128x),\qquad
+ y\ge256\log(128h/\eps^2),
+\]
+then $\br_U((1-\eps)H/2)>H2^{y/512}$.
+\end{theorem}
+\begin{proof}
+Suppose $U$ belongs to the closure with the stated edit budget.
+In Lemma~\ref{lem:extract}
+take $D=\lceil8\cdot 2^{y/512}/\eps\rceil$ and $\delta=\eps/2$.
+Then $\ell\le4h/\eps$ and
+$\log(2\ell D)\le y/512+\log(128h/\eps^2)\le3y/512$.
+Set $w=4\sqrt{x/m}\le1/2$, $\Delta=\sqrt{1+w^2}-1$ and
+$Q=1+w+\Delta$. By \eqref{eq:price},
+$\cP_U(w,1)=Qh-\Delta j$.
+Use \eqref{eq:sparse} for the first term of \eqref{eq:dict} and
+\eqref{eq:support} with $v=0$ for the other. Relative to $\cP_U$
+the two upper bounds are
+\[
+ Q\log(1-\eps/2)+2w\log(2\ell D)+\Delta j,\qquad
+ wy/512-\Delta m .
+\]
+Since $w^2/3\le\Delta\le w^2/2$, the positive costs in the first
+bound sum to at most $3\eps/64+\eps/16<\eps/8$.
+Divide the relative bounds by $1+w$, exponentiate base two, and
+add. Subadditivity and closedness require the sum to be at least
+one, whereas the bounds give
+\[
+ (1-\eps/2)2^{\eps/8}+2^{-x}
+ \ \le\ (1-\eps/2)(1+\eps/8)+\eps/16<1.
+\]
+For the second term we used $(\eps/128-16x/3)/(1+w)\le-x$.
+\end{proof}
+
+With fixed $\eps=1-2\rho$ and $j\le\eta_\rho m$ all three
+hypotheses eventually hold and $h\asymp m$. This proves the
+lower bound of Theorem~\ref{thm:fourier}.
+
+\section{The upper bound at half rank}\label{sec:end}
+
+Choose a symmetric perfect pairing of the group with itself using
+its cyclic decomposition. This reorders the rows of the character
+table. The resulting symmetric $F$ satisfies $F^2=MP$, where
+$Pe_u=e_{-u}$. The inequality $\br_U(r)\ge H-\lfloor r\rfloor$
+follows because a sum with an error supported on $s$ positions
+has rank at most $\lfloor r\rfloor+s$, a Zariski-closed condition.
+
+\paragraph{Two blocks.}
+Over the field of definition the matrix
+\[
+ \begin{pmatrix}F&I\\F^2&F\end{pmatrix}
+ =\binom{I}{F}\begin{pmatrix}F&I\end{pmatrix}
+\]
+has rank $M$ and differs from $F\oplus F$ in at most $2M$ entries.
+This proves the assertion for an even number of blocks.
+
+\paragraph{Characteristic different from two.}
+Let $P_\pm=(I\pm P)/2$. Take $a,b\in K$ with $a^2=M$ and $b^2=-M$,
+and $S=aP_++bP_-$. Then $S^2=F^2$, and $S$ is invertible and commutes
+with $F$. Thus $S^{-1}F$ is an involution. One of its two sign
+eigenspaces has dimension at least $\lceil M/2\rceil$, so one
+of $F\pm S$ has rank at most $\lfloor M/2\rfloor$. The support
+of $S$ lies on two permutations sharing the zero coordinate.
+
+\paragraph{Characteristic two.}
+Here $M$ is odd. Write $d=(M-1)/2$. Choose one representative $u$
+per nonzero inverse pair. Use the $d$ vectors $e_u+e_{-u}$,
+then $e_0$, then the $d$ vectors $e_u$. In this basis $I+P$ has
+only one nonzero block, an identity in the upper right.
+Since $F$ commutes with $I+P$ and $F_{00}=1$, its matrix is
+\[
+ T=\begin{pmatrix}C&b&B\\0&1&v\\0&0&C\end{pmatrix}.
+\]
+The pair sums span an invariant space on which $F^2=P$ acts
+identically, so $C^2=I$. For $z\ne0$ define in this basis
+\[
+ A(z)=\begin{pmatrix}C\\zvC\\zI\end{pmatrix}
+ \begin{pmatrix}I&Cb&z^{-1}C+CB\end{pmatrix},
+ \qquad E(z)=e_0e_0^\top-z^{-1}(I+P).
+\]
+The rank of $A(z)$ is at most $d$, and
+\[
+ A(z)+E(z)=T+z\begin{pmatrix}0&0&0\\vC&vb&vB\\I&Cb&CB\end{pmatrix}.
+\]
+This sum is regular at zero. In the original coordinates $E(z)$
+uses only the central entry and two positions in each nonzero row
+and column, hence $2M-1$ positions in all. For size one only the
+central entry is needed. In characteristic two this upper bound
+for a single table is a border statement.
+
+Pair the blocks and use the single-table construction only on a
+possible last block. For odd $J$ the cost is at most
+$(J-1)M+2M-1=H+M-1$ and the ranks sum to at most $\lfloor H/2\rfloor$.
+This completes Theorem~\ref{thm:fourier}.
+
+\section{A cyclic coefficient ring}\label{sec:ring}
+
+We construct a kernel at an order chosen through its factors.
+Section~\ref{sec:arbitrary} transfers the construction to arbitrary
+orders. Throughout, $p$ is fixed and the integer scale $u\to\infty$
+is the bit length parameter.
+
+\begin{proposition}\label{prop:core}
+In deterministic $\poly_p(u)$ time per entry one can specify integers
+$M,D$ and a symmetric kernel $f$ on $\Z/K_0\Z$ over $\F_p$, where
+\begin{equation}\label{eq:sizes}
+ K_0=MD,\quad M\text{ odd},\quad (M,D)=1,\quad p\nmid MD,\quad
+ D=u^{O_p(1)},\qquad 2^u/u^{O_p(1)}\le K_0\le 2^u/u^4.
+\end{equation}
+After identifying the indices with $\Z/M\Z\times\Z/D\Z$, Fourier
+conjugation in the second coordinate splits $W=(f(i-j))_{ij}$
+into $D$ blocks
+\[
+ W_\beta=(z_\beta^{(i-j)^2})_{i,j\bmod M},\qquad
+ \beta^D=1,\quad z_\beta^M=1,\quad z_{\beta^p}=z_\beta^p .
+\]
+For $D_*=(1-O_p(1/u))D$ of the roots, $z_\beta$ has order $M$.
+\end{proposition}
+
+\subsection{Extension degrees}
+
+For $p=2$ set $b=3$, $l=5\cdot7\cdot11\cdot13$. For odd $p$ set
+$b=2$, $l=1$. Put
+\[
+ a=\lceil\log_b(4u)\rceil,\qquad H_0=l b^a,\qquad Q_0=lb.
+\]
+For each prime $\lambda\mid Q_0$,
+$v_\lambda(\ord_{\lambda^s}p)\ge s-c_p$ for all $s\ge1$, for an
+effectively computable common constant $c_p$. Indeed, for odd $\lambda$
+start with $p^{\ord_\lambda p}$, and for $\lambda=2$ start with $p^2$.
+The valuation of the difference from 1 increases by exactly one
+on raising to the $\lambda$th power by the binomial expansion.
+A power coprime to $\lambda$ preserves that valuation.
+Taking $c_p$ larger than all the starting valuations suffices.
+
+Let $D_0=Q_0^{2a+c_p+3}$, take the least prime $j_0$ strictly larger
+than $40\lceil\log u\rceil+13$, and set
+\[
+ R_0=(p^{j_0}-1)/(p-1),\qquad D=D_0R_0 .
+\]
+Bertrand's postulate gives $j_0=O(\log u)$. If $\lambda\mid Q_0$,
+then either $p\equiv1\bmod\lambda$, giving
+$R_0\equiv j_0\ne0\bmod\lambda$, or $\ord_\lambda p$ cannot divide
+$j_0$. Thus $(D_0,R_0)=1$ and $D=u^{O_p(1)}$.
+
+Discard every $D$th root $\beta$ for which
+$v_\lambda(\ord\beta)<a+c_p+2$ for some $\lambda\mid Q_0$.
+By counting in the cyclic root group the discarded fraction is at
+most $\sum_{\lambda\mid Q_0}\lambda^{-a-2}=O(1/u)$, since
+$\lambda\ge b$. For each remaining root its field degree
+$g=\ord_{\ord\beta}p$ is divisible by $H_0$, and by $2H_0$ for
+odd $p$. Also $g\le D_0j_0$, since $\ord_{R_0}p$ divides $j_0$.
+
+\subsection{Choosing the large odd order}
+
+Let $i_0$ be minimal with $b^{i_0-1}\ge\lceil\log u\rceil$.
+For each $i_0\le i\le a$ take the candidate factors below, with
+$\Phi_d$ denoting the cyclotomic polynomial.
+\[
+ \begin{cases}
+ \Phi_{2^i}(p)/2=(p^{2^{i-1}}+1)/2,&p\text{ odd},\\
+ \Phi_{v3^i}(2),\quad v\in\{1,5,7,11,13,35\},&p=2 .
+ \end{cases}
+\]
+For sufficiently large $u$ they are odd, and their product divides
+$p^{H_0}-1$ by the cyclotomic factorization. Let $M$ be a largest
+subset product at most $2^u/(Du^4)$. The list has $O(\log u)$ terms,
+so exhaustive selection takes polynomial time in $u$.
+
+For odd $p$ the logarithms are $2^{i-1}\log p$ up to bounded
+errors. Their main terms are successive powers of two times
+$\log p$, so subset selection gives a mesh of size $O_p(\log u)$
+extending past $2u$.
+For $p=2$, M\"obius inversion gives
+$\log\Phi_d(2)=\varphi(d)+O(1)$ since
+$\sum_{e\ge1}|\log(1-2^{-e})|<\infty$.
+At level $i$ the main terms are $2\cdot 3^{i-1}$ times the six
+integers $1,4,6,10,12,24$. Their subset sums contain all the
+integers from 10 through 47. This can be checked by starting with
+$\{0,1,4,5,6,7,10,11\}$ and successively adjoining the translates
+by $10,12,24$. Using $k$ consecutive levels from $i_0$ and dividing
+by $2\cdot 3^{i_0-1}$, we obtain every integer in
+\[
+ [10(3^k-1)/2,\ 47(3^k-1)/2].
+\]
+Indeed the restricted digits are consecutive with width 37, so
+each lower interval overlaps the next translate by $3^k$. The
+intervals for consecutive lengths also overlap, since
+$10(3^{k+1}-1)\le47(3^k-1)$ for $k\ge1$. The upper end after
+restoring the multiplier exceeds $2u$ when all levels are allowed.
+Thus in either case the mesh near the target is $O_p(\log u)$,
+and the total logarithmic error is $O_p(\log u)$. Choosing a main
+term below the target logarithm by a margin exceeding this error
+proves the size assertions in \eqref{eq:sizes}.
+
+For an odd prime $\lambda\mid\Phi_d(p)$, one has
+$d=\lambda^v\ord_\lambda p$ with $v\ge0$. Indeed if $d=\lambda^v t$
+and $\lambda\nmid t$, reduction modulo $\lambda$ gives
+$\Phi_d(X)=\Phi_t(X)^{\varphi(\lambda^v)}$ there, and the roots of
+$\Phi_t$ have order $t$. For our factors $\lambda\mid d$ is
+impossible for large $u$. For $\lambda\ne b$ dividing $d$, removing
+its power leaves at least $b^i>\lambda-1$ because all such primes
+are fixed. The case $p=2,\lambda=3$ is ruled out by
+$\ord_3 2=2$ and odd $d$. The prime 2 never divides $M$.
+Hence primes of $M$ have order $d$ for one of the selected indices,
+so are coprime to $D_0$ and cannot divide $R_0$ as $d\nmid j_0$.
+For each $d$, the factor has at most $O_p(d)$ prime divisors,
+all of the form $1+kd$. Sum their reciprocals at each level
+and then sum over the levels to get
+\begin{equation}\label{eq:lambda}
+ \sum_{\lambda\mid M,\ \lambda\ {\rm prime}}\lambda^{-1}
+ \le O_p\left(\sum_{i\ge i_0}(1+i)b^{-i}\right)=o(1).
+\end{equation}
+
+\subsection{Filtering a list without factoring the large order}
+
+Construct $E=\F_{p^{H_0}}=\F_p[\xi]$ using an irreducible polynomial
+\cite{Shoup}. For all monic irreducible $g$ of degree
+$v=\lceil8\log_p H_0\rceil$ list
+\[
+ z_g=g(\xi)^{(p^{H_0}-1)/M}.
+\]
+Here $v<H_0$ eventually. The power map takes $E^\times$ onto the
+order-$M$ subgroup. A nontrivial complex character of this subgroup
+pulls back to a nontrivial character modulo the minimal polynomial
+of $\xi$. Its sum over the $g$ has magnitude at most
+$(H_0+1)p^{v/2}/v$ by \cite[Theorem 8]{BL}. The number of such $g$
+is at least $p^v/(2v)$ for large $v$, by excluding proper subfields
+of $\F_{p^v}$. Thus the absolute average is $O(H_0^{-3})$.
+For each prime $\lambda\mid M$, the fraction satisfying
+$z_g^{M/\lambda}=1$ is at most $1/\lambda+O(H_0^{-3})$
+by subgroup character averaging.
+
+Equation~\eqref{eq:lambda} gives an $o(1)$ exceptional fraction.
+To control the losses for a varying rank fraction, trial divide $M$
+by all primes $\lambda\le u^4$ and remove the list members satisfying
+the test for any such divisor. This removes an $o(1)$ fraction of
+the list. Every surviving nonprimitive member must satisfy the test
+at some $\lambda>u^4$. Since $M$ has at most $\log M=O(u)$ distinct
+prime divisors, the proportion of nonprimitive members among the
+survivors is $O_p(u^{-2})$. The sieve uses only the tests at small
+divisors, and the resulting length $T$ is positive and at most
+$pH_0^8$.
+
+\subsection{Orbit weights and descent}
+
+Combine retained Frobenius orbits of $D$th roots with their inverse
+orbits. Each group has size at most $2D_0j_0$. Order these groups by
+nonincreasing size and assign the filtered list cyclically. For a
+representative $\beta$ embed its assigned value in $\F_p(\beta)$,
+which contains a copy of $E$. Extend the assignment by
+\[
+ z_{\beta^{p^i}}=z_\beta^{p^i},\qquad z_{\beta^{-1}}=z_\beta .
+\]
+If inversion acts within an orbit of length $g$, it is the
+$g/2$th Frobenius power, since retained roots have order greater
+than two. Here $H_0\mid g/2$ since either $H_0$ is odd or
+$2H_0\mid g$. This proves consistency. Give discarded roots value 1.
+
+If the proportion of nonprimitive members in the list is $\eta$,
+at most $\eta v+T$ groups in a prefix of length $v$ receive
+nonprimitive values. Summation by parts with the nonincreasing
+group sizes bounds the number of retained roots with such
+assignments by $\eta D+2TD_0j_0$.
+The second term is $o(D/u)$ since $R_0\ge p^{j_0-1}$.
+Counting the discarded roots as well gives $D-D_*=O_p(D/u)$.
+
+For each $i\bmod M$ interpolate the polynomial of degree below $D$
+given by
+\[
+ C_i(X)=\sum_{v=0}^{D-1}c_v(i)X^v,\qquad C_i(\beta)=z_\beta^{i^2}
+ \quad(\beta^D=1).
+\]
+The roots are distinct. Frobenius compatibility gives coefficients
+in $\F_p$, and inversion gives $c_{-v}(-i)=c_v(i)$ with cyclic indices.
+Define $f(d)=c_{d\bmod D}(d\bmod M)$.
+This is symmetric. In Chinese remainder coordinates the $D$-by-$D$
+block for row $i$ and column $j$ is multiplication by $C_{i-j}$
+modulo $X^D-1$. Evaluation at the $D$ roots diagonalizes each
+such block and, upon grouping by root, gives the matrices
+$W_\beta$. For every primitive assigned value the identity
+\begin{equation}\label{eq:chirp}
+ z^{(i-j)^2}=z^{i^2}z^{j^2}(z^{-2})^{ij}
+\end{equation}
+exhibits a full character table up to row and column scalings and
+permutations, as $M$ is odd. The change of basis acts on $D$
+coordinates on either side, so one edit contributes to at most
+$D^2$ entries. Restricting both indices to the frequencies with
+primitive assignments can only decrease rank.
+
+To implement the orbit operations, factor $X^D-1$ by Berlekamp's
+algorithm over the fixed field, pairing
+reciprocal factors and using the residue of $X$ for a root. Orders of
+these roots divide $D$ and can be found by trial division and powering.
+To embed $E$ in a quotient field of degree $g$, split its defining
+polynomial there. For each element $\gamma$ of a fixed $\F_p$-basis,
+split by gcds with $\mathrm{Tr}_{g/1}(\gamma X)-a$ for $a\in\F_p$.
+Compute the trace polynomial by modular powering. Nondegeneracy of
+the trace pairing separates the roots, which all lie in this field.
+For a reciprocal pair use the transport taking the representative
+to the inverse of the other root. Polynomial Chinese remaindering
+recovers $C_i$. Degrees, list lengths, and exponent bit lengths
+are polynomial in $u$. Break ties lexicographically. A failed
+arithmetic or size check or an empty list causes the algorithm to
+skip the scale. The number of primitive assignments is controlled
+by the counting argument above. At exceptional small lengths with
+no available construction, use a zero matrix. This proves
+Proposition~\ref{prop:core}.
+
+
+\section{From a coefficient ring to arbitrary lengths}\label{sec:arbitrary}
+
+Suppose the linear map $X\mapsto LXR$ sends each matrix unit to
+a matrix supported on at most $d$ positions. If $\rk B\le b$ and
+$|\supp Z|\le z$, the affine map $X\mapsto LXR+B+Z$ then sends
+$\calZ_{r,s}$ into $\calZ_{r+b,ds+z}$. For actual sums this follows
+by bounding rank and support separately. Zariski continuity gives
+the claim for the closure. Edits made before applying the map
+receive the same support factor as the original errors. These
+maps act on all entries, including errors between distinct copies.
+
+\subsection{The circulant construction}
+
+At ordinary orders take the core at $u=\lceil\log N\rceil$.
+With $d_N$ denoting circular distance, set the entry at $(x,y)$
+to $f(d_N(x,y))$ when $d_N(x,y)\le\lfloor K_0/2\rfloor$ and
+to zero elsewhere. At the special orders define the entry by the
+cyclic difference kernel
+\begin{equation}\label{eq:special}
+ N=2K_0(u),\qquad
+ c(d)=
+ \begin{cases}
+ f(d/2), & d\text{ even},\\
+ 0,& d\text{ odd},
+ \end{cases}
+ \qquad d\in\Z/N\Z .
+\end{equation}
+Use the special rule whenever such a scale $u$ is found in
+$[\lceil n\rceil,2\lceil n\rceil]$, choosing the smallest in a tie.
+Skip unsuccessful scales. By \eqref{eq:sizes} the interval contains
+the generating scale for every sufficiently large $u$, and the
+special orders are unbounded. The search takes $\poly_p(n)$ time.
+Before the diagonal is cleared, grouping the two parity classes at
+a special order gives $W\oplus W$. Clearing the diagonal costs at
+most $N$ edits at every order.
+
+\subsection{Recovering nearly all of the dimension}
+
+For ordinary lengths use an auxiliary signed rule with kernel
+$f(d)$ exactly on the integer representatives
+$-K_0/2\le d<K_0/2$ and zero elsewhere. Each residue modulo $K_0$
+has exactly one representative there. For even $K_0$, removing
+the extra endpoint from the circular-distance rule costs at most
+$N$ edits. Restoring the diagonal brings the total to at most $2N$.
+
+Let $B$ be the largest power of $p$ at most $u$ and take
+$q=\lfloor N/(BK_0)\rfloor$ consecutive segments of length $BK_0$.
+Restrict both indices to their union. Replace the restricted target
+by $q$ independent copies of the signed rule with each segment
+closed into its own cycle. Only the first and last $K_0$ rows in
+each segment can change. The difference has rank at most $2qK_0$,
+and the omitted tail has size less than $BK_0=O(N/u^3)$.
+
+Inside a segment, write $x=i+K_0 a$ and $y=j+K_0 b$,
+$0\le i,j<K_0$ and $a,b\in\Z/B\Z$. For each $(i,j)$ the corresponding
+block is $W_{ij}P_B^{s(i,j)}$, with $P_B$ the cyclic shift and
+$s(i,j)$ the unique integer such that $i-j+K_0s(i,j)$ lies in
+the signed window. Since $(P_B-I)^B=0$, a common constant basis
+makes all these powers upper triangular with diagonal one.
+Conjugate next by $D_z=\diag(1,z,\ldots,z^{B-1})$, acting as
+$D_z^{-1}(\cdot)D_z$. The entry above the diagonal in position
+$(a,b)$ acquires a factor $z^{b-a}$. The target is regular at $z=0$
+and specializes to $qB$ copies of $W$.
+
+Apply evaluation in the $D$-coordinate and its inverse on opposite
+sides, select the frequencies with primitive assignments, and
+use \eqref{eq:chirp}. The target at zero becomes
+$U=F_{\Z/M\Z}^{\oplus J}$ with $J=qBD_*$. For each nonzero
+parameter, a single edit spreads to at most $(BD)^2$ entries.
+If $C_N\in\calZ_{r,s}$, regularity of the transformed target
+and closedness of the receiving class give
+\begin{equation}\label{eq:full}
+ U\in\calZ_{r+2qK_0,\,(BD)^2(s+2N)},\qquad
+ H=JM=(1-O_p(1/n))N.
+\end{equation}
+At special orders the same assertion holds with $J=2D_*$,
+no added rank and factor $D^2$. In either case $\log J=O_p(\log n)$
+and $m=n-O_p(\log n)$. Indeed, $B>u/p$ and the relative losses
+from the tail and discarded slots are $O(u^{-3})$ and $O_p(u^{-1})$.
+The dimension estimate in \eqref{eq:full} is used to bound the
+rank fraction. The specialization to zero applies to the
+transformed target as a point of the closed set, so individual
+approximants may still have poles.
+
+Take $r=(1-\eps)N/2$ under the hypotheses of \eqref{eq:gap}.
+Since $2qK_0=O_p(N/n)$, the new rank budget is at most
+$(1-\eps/2)H/2$ eventually. For $\eps'=\eps/2$,
+$x'=\log(16/\eps')=O(\log n)$ and
+$y'=\eps'\sqrt{m/x'}=\omega(\log n)$.
+Also $\eps'm/x'\gg\log n$. All conditions in
+Theorem~\ref{thm:gap} hold. The support factor costs $O_p(\log n)$
+in the logarithm, and the remaining bound absorbs the $2N$ edits.
+This gives \eqref{eq:gap},
+for instance with $c=1/4096$ for sufficiently large scales.
+
+\subsection{Recovery without additional rank}
+
+At ordinary orders take $q'=\lfloor N/(4K_0)\rfloor$ consecutive
+segments of length $4K_0$. In each use base point
+$a=4vK_0+K_0$, $0\le v<q'$. Select columns $a+j$ and sum the
+three rows $a+i-K_0,a+i,a+i+K_0$, $0\le i,j<K_0$.
+Exactly one of the three differences lies in the signed window
+for each same-segment pair. Between distinct segments the circular
+distance is at least $K_0$, also across the final gap. The source
+rows are disjoint across output rows and no column is repeated.
+Thus the signed matrix gives $q'$ copies of $W$ at no rank
+increase or edit replication. After coefficient descent, and using
+the special construction directly at special orders, we have
+\begin{equation}\label{eq:quarter}
+ \br_{U}(r)\le D^2(\br_{C_N}(r)+2N),\qquad
+ h=n-O(1),\quad m=n-O_p(\log n).
+\end{equation}
+Here $U$ has $q'D_*$ or $2D_*$ blocks and $h\ge n-3$ eventually.
+We may also keep just one block with the same support bound.
+
+\section{The rank--support curve}\label{sec:curve}
+
+To quantify the cost of keeping multiple blocks, take $s=\br_U(r)$
+and $1\le r\le H/2$. Put
+\[
+ a_0=\log r/h,\qquad b_0=\max(0,\log(s/H)/h),\qquad
+ x_0=\sqrt{1-a_0^2}.
+\]
+If $b_0\ge x_0$ no interpolation is needed. Otherwise let
+$u=(x_0,a_0)$, $v=(b_0,\sqrt{1-b_0^2})$ and
+$(L,W)=(u+v)/\|u+v\|$. The choices $La_0/x_0$ and
+$Wb_0/\sqrt{1-b_0^2}$ in \eqref{eq:rank} and \eqref{eq:support}
+are feasible since $b_0<x_0$. The two resulting upper bounds using
+the budgets are both at most $h(L+\|u+v\|/2)$, as in
+\cite[Lemma 3.2]{CQW}. Subadditivity costs at most $L+W$ in price.
+Closedness and \eqref{eq:price} give
+\begin{equation}\label{eq:twoblock}
+ \tfrac h8\|u-v\|^2\le h(1-\|u+v\|/2)
+ \le L+W+(1-W)\log J.
+\end{equation}
+The first inequality follows by squaring the norm of the sum
+of the two unit vectors.
+When $s<H$ use also $s\ge H-r\ge H/2$.
+
+For $10\le t\le n/\log n$ retain all blocks of \eqref{eq:quarter}.
+Put $d=h-\log r=t-O(1)$. Since
+$1-W\le L^2\le2x_0^2\le4d/h$, the last term of
+\eqref{eq:twoblock} is $O_p(1)$. We obtain
+\[
+ \log s\ge h+\sqrt{h^2-(\log r)^2}-O_p(\sqrt n)
+ \ge n+\sqrt{t(2n-t)}-O_p(\sqrt n).
+\]
+For $t>n/\log n$ keep just one table, so the direct-sum loss
+vanishes and $r\le M/2$. The same calculation now uses $m$ instead
+of $h$. The square-root loss due to replacing $n$ by $m$ is at most
+\[
+ \frac{n^2-m^2}{\sqrt{n^2-(\log r)^2}}
+ =O_p\big(n\log n/\sqrt{nt}\big)=O_p((\log n)^{3/2}).
+\]
+In both cases dividing by $D^2$ subtracts $O_p(\log n)$ from the
+logarithm. Once $t$ exceeds a sufficiently large fixed constant,
+the resulting bound absorbs the additive $2N$. For the remaining
+bounded $t\ge10$, \eqref{eq:gap} at a fixed fraction such as $1/4$
+suffices after increasing the constant in \eqref{eq:circle}.
+
+\section{A prime-field upper bound at special orders}
+
+Take $N=2K_0$ in \eqref{eq:special}, restore the diagonal, and
+conjugate each copy of $W$ by evaluation in the $D$-coordinate.
+The correction algorithm uses the retained roots, which it
+identifies through the small prime tests on the orders of the
+$D$th roots in Proposition~\ref{prop:core}. Primitivity of the
+assigned $M$th roots enters only in the rank analysis.
+
+\begin{lemma}\label{lem:slack}
+The number $L_0$ of discarded roots is $\Theta_p(D/u)$. The
+number $L_1$ of retained roots with a nonprimitive assignment is
+$O_p(D/u^2)$.
+\end{lemma}
+\begin{proof}
+The discard rule for $\lambda=b$ alone excludes a fraction
+$b^{-a-2}$, since $v_b(D)=2a+c_p+3$. By the choice of $a$ this
+is $\Theta_p(1/u)$. The upper bound follows from the union bound
+in Section~\ref{sec:ring}. The weighted list bound in that section
+gives $L_1\le\eta D+2TD_0j_0$. Here $\eta=O_p(u^{-2})$ and
+$2Tj_0/R_0=O_p(u^{-3})$ since $T\le pH_0^8$ and
+$R_0\ge p^{j_0-1}$. This proves the second assertion.
+\end{proof}
+
+For every retained root $\beta$ write $X=W_\beta$ and $z=z_\beta$,
+and define
+\[
+ D_z=\diag(z^{i^2})_{i\bmod M},\qquad
+ A_\beta=D_z^2,\qquad B_\beta=M D_z P D_z,\qquad Pe_i=e_{-i}.
+\]
+Insert $A_\beta,B_\beta$ into the upper and lower off-diagonal
+blocks of $X\oplus X$. If $z$ is primitive then
+$B_\beta=XA_\beta^{-1}X$ by \eqref{eq:chirp} and character
+orthogonality. The resulting matrix has rank exactly $M$ by
+\[
+ \begin{pmatrix}X&A_\beta\\B_\beta&X\end{pmatrix}
+ =\binom{I}{XA_\beta^{-1}}\begin{pmatrix}X&A_\beta\end{pmatrix}.
+\]
+At the other retained roots use the size bound $2M$ for the rank.
+At discarded roots, leave the two blocks as they are. Since $z=1$
+there, the two blocks together have rank two.
+
+The resulting rank $r_*$ is bounded by
+\[
+ (D-L_0-L_1)M\le r_*\le
+ DM-(M-2)L_0+ML_1.
+\]
+Lemma~\ref{lem:slack} therefore gives the rank of this particular
+witness as $r_*=N/2-\Theta_p(N/\log N)$ since $u\asymp\log N$.
+
+The corrections descend to $\F_p$. Retention is invariant under
+Frobenius, and the two matrices for $\beta^p$ are obtained by
+entrywise $p$th powers from those for $\beta$. Thus for each pair
+of $M$ indices interpolation gives a polynomial over $\F_p$.
+Undoing evaluation gives its cyclic multiplication matrix.
+In the $M$-coordinate the first correction is supported on $i=j$
+and the second on $i=-j$. Each row and column therefore has at most
+$D$ changes, plus one for the original diagonal. The interpolation
+algorithm of Section~\ref{sec:ring} computes each correction entry
+in $\poly_p(\log N)$ time using the assignments on the retained
+roots. The modified matrix is thus strongly explicit. These edits
+are allowed to break symmetry and circulant structure.
+This completes Theorem~\ref{thm:cyclic}.
+
+\begin{corollary}[Polylogarithmic row budgets]\label{cor:threshold}
+Let $a>0$ be fixed. For $X=C_N$ let $r_b$ be the smallest rank
+budget with $\br_X(r_b)\le N n^a$, where $n=\log N$.
+Let $r_o$ be the smallest ordinary rank attainable over $\F_p$ with
+at most $n^a$ edits in each row and column. Then
+\[
+ \frac12-O_{p,a}\left(\frac{(\log n)^{3/2}}{\sqrt n}\right)
+ \ \le\ \frac{r_b}{N}\ \le\ \frac{r_o}{N}.
+\]
+For a sufficiently large fixed $a=a(p)$, on the special orders
+$r_o/N\le 1/2-\Omega_p(1/n)$. In particular both ratios tend to $1/2$ there.
+\end{corollary}
+\begin{proof}
+If the first inequality fails, some subsequence has a positive
+deficit $1-2r_b/N$ whose ratio to $(\log n)^{3/2}/\sqrt n$ tends
+to infinity. Set $\eps$ equal to this deficit on the subsequence
+and to $1/2$ elsewhere. The exponent in \eqref{eq:gap} is then
+$\omega(\log n)$ on the subsequence,
+contradicting the total budget. The second inequality follows by
+counting edits, and the special-order assertion uses $D+1=n^{O_p(1)}$.
+\end{proof}
+
+\paragraph{Scope of the upper bounds.}
+The prime-field correction applies at the special orders
+\eqref{eq:special}, and the running time for entry computation
+can have a large polynomial degree. In characteristic two the
+single-table endpoint is a border bound. The price estimates
+enter only the lower bounds in Theorems~\ref{thm:fourier}
+and~\ref{thm:cyclic}.
+
+\paragraph{AI use.}
+We used AI models to help develop parts of the theory and to check the arguments.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{BL} A. Bhowmick and T. H. L\^e.
+\href{https://arxiv.org/abs/1412.7373}{On primitive elements in finite fields of low characteristic}.
+arXiv:1412.7373, Theorem 8.
+\bibitem{Blue} L. I. Bluestein.
+\href{https://doi.org/10.1109/TAU.1970.1162132}{A linear filtering approach to the computation of discrete Fourier transform}.
+IEEE Trans. Audio Electroacoustics 18 (1970), 451--455.
+\bibitem{CQW} Y. Cao, H. Qi and H. Wang.
+\href{https://arxiv.org/abs/2612.21418}{Separating $\mathsf{PH}^{\rm cc}$ from $\mathsf{PSPACE}^{\rm cc}$ via Walsh--Hadamard rigidity}.
+arXiv:2612.21418v1 (2026), Sections 2, 3 and 5.
+\bibitem{Comp} \emph{Rigidity and linear circuits for symmetric circulants over fixed finite fields}.
+Unpublished companion draft, sections on field descent and direct sums.
+\bibitem{Cruz} C. Cruz.
+\href{https://github.com/SeniorMars/ai-research/blob/main/08-xor-circuit-lower-bound/xor-circuit-lower-bound.tex}{Superlinear XOR circuit lower bounds and superlinear rigidity for an explicit matrix over $\F_2$}.
+Research note, revised 25 November 2026.
+\bibitem{DW} R. de Wolf.
+\href{https://arxiv.org/abs/quant-ph/0505188}{Lower bounds on matrix rigidity via a quantum argument}.
+quant-ph/0505188, p.~6.
+\bibitem{DL} Z. Dvir and A. Liu.
+\href{https://doi.org/10.4086/toc.2020.v016a020}{Fourier and circulant matrices are not rigid}.
+Theory of Computing 16 (2020), article 20. Theorem numbering follows
+\href{https://arxiv.org/abs/1902.07334}{arXiv:1902.07334}.
+\bibitem{GHIL} F. Gesmundo, J. D. Hauenstein, C. Ikenmeyer and J. M. Landsberg.
+\href{https://arxiv.org/abs/1310.1362}{Complexity of linear circuits and geometry}.
+arXiv:1310.1362, Section 1.3.
+\bibitem{FFT} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026}{The logarithmic exponent of finite Fourier transforms}.
+Preprint, 24 November 2026.
+\href{https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex}{Section 2, spectral plane and character-table price}.
+\bibitem{Shoup} V. Shoup.
+\href{https://www.shoup.net/papers/detirred.pdf}{New algorithms for finding irreducible polynomials over finite fields}.
+Math. Comp. 54 (1990), 435--447.
+\bibitem{Stacks} The Stacks Project Authors.
+\href{https://stacks.math.columbia.edu/tag/00I8}{Valuation rings}.
+Lemma 10.50.2.
+\bibitem{VZ} P. Vrana and J. Zuiddam.
+\href{https://arxiv.org/abs/2611.34664}{The asymptotic spectrum of tensors is connected}.
+arXiv:2611.34664v1 (2026), Lemma 3.6.
+\bibitem{ZL} H. Zhou and J. Li.
+\href{https://arxiv.org/abs/2612.18599}{CharRigid: Explicit superlogarithmic matrix rigidity over finite fields}.
+arXiv:2612.18599 (2026).
+\end{thebibliography}
+\end{document}
